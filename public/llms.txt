@@ -7,16 +7,20 @@ Fatos: seis agentes prontos (Regente, Explorador, Construtor, Revisor, Testador,
 ## Documentação
 
 - [Instalar](https://batuta.77-216-203-35.sslip.io/docs/instalar/): Baixe em batuta.77-216-203-35.sslip.io/baixar ou nas versões do GitHub. Cada arquivo tem o SHA-256 ao lado.
-- [Primeiros passos](https://batuta.77-216-203-35.sslip.io/docs/comecar/): 1. Abra uma pasta. Os agentes só enxergam a pasta aberta.
+- [Primeiros passos](https://batuta.77-216-203-35.sslip.io/docs/comecar/): 1. Abra uma pasta. Os agentes só enxergam a pasta aberta. A tela inicial já traz os atalhos.
 - [Agentes](https://batuta.77-216-203-35.sslip.io/docs/agentes/): Quando o Regente divide o trabalho, os outros rodam ao mesmo tempo (até 4, em batuta.agentes.simultaneos). Cada um começa do zero, só com a tarefa que recebeu. Dois agentes nunca g
 - [O que o agente pode fazer sozinho](https://batuta.77-216-203-35.sslip.io/docs/seguranca/): A configuração batuta.aprovacao.modo tem três valores:
 - [IA dentro do editor](https://batuta.77-216-203-35.sslip.io/docs/editor/): Selecione o código, aperte Ctrl+I (Cmd+I no Mac) e escreva o pedido. O trecho novo aparece marcado:
 - [Regras do projeto](https://batuta.77-216-203-35.sslip.io/docs/regras/): Um texto que os agentes leem em toda conversa. Comando Batuta: Regras do projeto, que cria .batuta/regras.md.
 - [Servidores MCP](https://batuta.77-216-203-35.sslip.io/docs/mcp/): O MCP dá ferramentas novas aos agentes: banco de dados, navegador, chamados e o que mais existir.
-- [Provedores de IA](https://batuta.77-216-203-35.sslip.io/docs/provedores/): O uso é cobrado pelo provedor, na sua conta. A Batuta não cobra nada.
+- [Contas e provedores de IA](https://batuta.77-216-203-35.sslip.io/docs/provedores/): Há três caminhos. Todos ficam na Central, aba Contas.
 - [Configurações](https://batuta.77-216-203-35.sslip.io/docs/configuracoes/): Tudo é JSON. Abra com Preferências: Abrir as Configurações do Usuário (JSON) ou pela tela de configurações, procurando por batuta. As configurações do VS Code continuam valendo.
 - [Atalhos e comandos](https://batuta.77-216-203-35.sslip.io/docs/atalhos/): Os atalhos do VS Code são os mesmos. Estes são os da Batuta:
 - [Como a Batuta é feita](https://batuta.77-216-203-35.sslip.io/docs/desenvolver/): A base é o Code - OSS, o código aberto do VS Code (licença MIT), montado com os scripts do VSCodium (MIT), sem telemetria. Por cima vão a marca, os agentes, o português e a linguag
+- [Modelos no seu computador](https://batuta.77-216-203-35.sslip.io/docs/modelos-locais/): Central, aba Modelos. Dá para procurar entre os modelos abertos do Hugging Face no formato GGUF, que são milhares.
+- [Skills e comandos](https://batuta.77-216-203-35.sslip.io/docs/skills/): Uma skill é uma pasta com um arquivo SKILL.md: instruções que o agente abre só quando a tarefa pede.
+- [GitHub](https://batuta.77-216-203-35.sslip.io/docs/github/): Central, aba GitHub, botão Conectar. A Batuta mostra um código, a página do GitHub abre e você autoriza. A sua foto aparece na barra lateral.
+- [Aft](https://batuta.77-216-203-35.sslip.io/docs/aft/): A Aft é uma linguagem de programação do mesmo autor da Batuta, com mensagens e documentação em português. A versão 2.5.0 vem dentro do instalador do macOS com chip Apple, do Window
 
 ## Mais
 

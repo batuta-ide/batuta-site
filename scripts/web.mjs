@@ -1,5 +1,5 @@
 // Prepara a versão web para a VPS. node scripts/web.mjs <pasta descompactada do batuta-web> <saída> <endereço das vistas>
-import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import zlib from 'node:zlib';
+import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import zlib from 'node:zlib'; import { stripTypeScriptTypes } from 'node:module';
 const [ent, sai, vistas] = process.argv.slice(2), v = JSON.parse(fs.readFileSync(`${ent}/package.json`)).version, R = `${sai}/r/${v}`;
 fs.rmSync(sai, { recursive: true, force: true }); fs.mkdirSync(R, { recursive: true }); fs.cpSync(ent, R, { recursive: true });
 // 1. interface em português, na mesma ordem das mensagens em inglês
@@ -15,6 +15,8 @@ const js = h.match(/<script async type="module">([\s\S]*?)<\/script>/)[1]; h = h
 // 3. tira da barra de baixo o botão do Copilot, que não faz parte da Batuta
 const M = `${R}/out/vs/workbench/workbench.web.main.internal.js`, m = fs.readFileSync(M, 'utf8'), m2 = m.replace('update(){if(this.chatEntitlementService.sentiment.hidden)this.entry?.dispose()', 'update(){if(true)this.entry?.dispose()');
 if (m2 === m) { throw new Error('o botão do Copilot mudou de forma'); } fs.writeFileSync(M, m2);
+// a mesma abertura do aplicativo, tirada do código do editor
+const F = [process.env.ABERTURA, 'web/abertura.ts'].find(x => x && fs.existsSync(x)); fs.writeFileSync(`${sai}/abertura.js`, stripTypeScriptTypes(fs.readFileSync(F, 'utf8'), { mode: 'strip' }));
 for (const f of ['index.html', 'iniciar.js']) { fs.writeFileSync(`${sai}/${f}`, fs.readFileSync(`web/${f}`, 'utf8').replaceAll('__V__', v).replaceAll('__VISTAS__', vistas)); }
 fs.writeFileSync(`${sai}/site.webmanifest`, JSON.stringify({ name: 'Batuta', short_name: 'Batuta', start_url: '/', scope: '/', display: 'standalone', background_color: '#101435', theme_color: '#101435', icons: [{ src: '/marca/icone-512.png', sizes: '512x512', type: 'image/png' }] }));
 fs.mkdirSync(`${sai}/marca`); for (const f of ['batuta.svg', 'batuta-quadro.svg', 'apple.png', 'icone-512.png']) { fs.copyFileSync(`public/marca/${f}`, `${sai}/marca/${f}`); }

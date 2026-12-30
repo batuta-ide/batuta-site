@@ -2,7 +2,9 @@
 
 O MCP dá ferramentas novas aos agentes: banco de dados, navegador, chamados e o que mais existir.
 
-Comando **Batuta: Servidores MCP**, depois **Editar**. O arquivo é `.batuta/mcp.json`:
+A Central, aba **MCP**, tem dez indicados (navegador, documentação de bibliotecas, GitHub, Linear, Notion, Sentry, Supabase e outros) e procura no registro oficial. Os que têm login abrem a página no navegador.
+
+Para escrever à mão, comando **Batuta: Servidores MCP**, depois **Editar**. O arquivo é `.batuta/mcp.json`:
 
 ```jsonc
 {
@@ -17,4 +19,4 @@ O formato `mcpServers` de outros editores também é aceito. Servidores para tod
 
 Cada ferramenta MCP pede licença antes de rodar. **Sempre permitir** guarda a escolha em `batuta.aprovacao.mcpPermitidos`.
 
-Não escreva senhas em `.batuta/mcp.json`: ele costuma ir para o Git.
+Não escreva senhas em `.batuta/mcp.json`: ele costuma ir para o Git. Nas suas configurações, use `${chave:nome}`: a Batuta pergunta o valor uma vez e guarda no cofre do sistema.

@@ -46,6 +46,9 @@ Comando **Batuta: Agentes do projeto**. Ele abre `.batuta/agentes.json`, com aju
 | `fetch_url` | abrir uma página |
 | `update_plan`, `ask_user` | mostrar o plano e perguntar |
 | `delegate` | chamar outros agentes |
+| `remember` | guardar um fato do projeto para as próximas conversas |
+| `use_skill` | abrir uma [skill](13-skills.md) |
+| `aft` | escrever, conferir e rodar código [Aft](15-aft.md) |
 
 ## Modos
 
@@ -54,3 +57,15 @@ Comando **Batuta: Agentes do projeto**. Ele abre `.batuta/agentes.json`, com aju
 | Agente | ler, mudar arquivos e rodar comandos |
 | Planejar | só ler, e entregar um plano |
 | Perguntar | só ler, e responder |
+
+## Tela cheia
+
+`Ctrl+Alt+M` (`Ctrl+Cmd+M` no Mac) abre os agentes ocupando o editor inteiro, com a lista de conversas ao lado.
+
+## Comparar modelos
+
+Comando **Batuta: Comparar modelos na mesma tarefa**. Cada modelo trabalha numa cópia separada do projeto. No fim você vê o que cada um mudou e traz só o melhor.
+
+## Cópia separada
+
+Comando **Batuta: Trabalhar numa cópia separada do projeto**. A conversa passa a mexer numa cópia do Git, e a sua pasta fica como está até você mandar trazer. Precisa de um projeto com Git.

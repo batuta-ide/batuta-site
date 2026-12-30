@@ -10,6 +10,9 @@ Os atalhos do VS Code são os mesmos. Estes são os da Batuta:
 | `Ctrl+Enter` | `Cmd+Enter` | Manter a edição da IA |
 | `Esc` | `Esc` | Desfazer a edição da IA |
 | `Ctrl+N` | `Cmd+N` | Nova conversa, com o painel em foco |
+| `Ctrl+Alt+M` | `Ctrl+Cmd+M` | Agentes em tela cheia |
+| `Ctrl+Alt+B` | `Ctrl+Cmd+B` | Central: contas, modelos, skills, MCP e GitHub |
+| `Ctrl+L` | `Cmd+L` | Nova conversa, com o painel em foco |
 
 ## Comandos
 
@@ -30,9 +33,28 @@ Abra a paleta com `Ctrl+Shift+P` (`Cmd+Shift+P`) e escreva `Batuta`.
 - Escrever mensagem de commit com IA
 - Ligar ou desligar o completar com IA
 - Escolher o modelo
-- Provedores e chaves
+- Contas e chaves
 - Agentes do projeto (.batuta/agentes.json)
 - Regras do projeto (.batuta/regras.md)
 - Servidores MCP
 - Configurações dos agentes
 - Ver o registro
+- Central: contas, modelos, skills, MCP e GitHub
+- Conectar contas de IA
+- Baixar e gerenciar modelos
+- Skills e comandos
+- Agentes em tela cheia
+- Comparar modelos na mesma tarefa
+- Trabalhar numa cópia separada do projeto
+- Trazer a cópia separada para o projeto
+- Abrir a cópia separada em outra janela
+- Renomear a conversa
+- Abrir a conversa em Markdown
+- GitHub: conta e repositórios
+- Salvar o projeto no GitHub
+- Guardar cópia das configurações no GitHub
+- Trazer a cópia das configurações
+- Novo projeto em Aft
+- Rodar este arquivo Aft
+- Pedir código em Aft aos agentes
+- Primeiros passos

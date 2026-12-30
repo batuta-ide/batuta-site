@@ -14,6 +14,6 @@ export const AGENTES = [
 	{ id: 'testador', nome: 'Testador', papel: 'Escreve e roda testes', muda: 'Lê, escreve e roda comandos', texto: 'Escreve o teste que faltava, roda e mostra a saída de verdade. Se falhou, conta que falhou.', peca: 'Escreva os testes do troco, com centavos quebrados.' },
 	{ id: 'documentador', nome: 'Documentador', papel: 'Escreve a documentação', muda: 'Lê, escreve e roda comandos', texto: 'Transforma o que o código faz em texto que alguém consegue seguir: README, guia de instalação e comentários onde fazem falta.', peca: 'Escreva o README com os passos para rodar.' },
 ];
-export const PROVEDORES = ['Anthropic', 'OpenAI', 'Google Gemini', 'OpenRouter', 'NVIDIA NIM', 'Groq', 'DeepSeek', 'Mistral', 'Ollama', 'LM Studio'];
+export const PROVEDORES = ['Claude', 'ChatGPT', 'Gemini', 'Grok', 'DeepSeek', 'OpenRouter', 'Mistral', 'Kimi', 'Qwen', 'NVIDIA NIM', 'Hugging Face', 'Ollama'];
 export const MENU: [string, string][] = [['Início', '/'], ['Recursos', '/#recursos'], ['Agentes', '/agentes/'], ['Tarefa', '/#tarefa'], ['Baixar', '/baixar/'], ['Documentação', '/docs/'], ['Novidades', '/novidades/'], ['Dúvidas', '/#duvidas']];
 export const LEGAIS: [string, string][] = [['termos', 'Termos de uso'], ['privacidade', 'Privacidade'], ['cookies', 'Cookies'], ['lgpd', 'LGPD'], ['licenca', 'Licença'], ['terceiros', 'Terceiros e marcas'], ['uso-da-ia', 'Uso da IA'], ['disponibilidade', 'Disponibilidade'], ['seguranca', 'Segurança']];

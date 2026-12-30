@@ -1,6 +1,8 @@
 // Liga o editor no navegador. Pastas do computador abrem no Chrome e no Edge; nos outros, o projeto fica guardado no próprio navegador.
+import { tocaAbertura } from './abertura.js?__V__';
 const V = '__V__', B = new URL(`r/${V}/`, location.href).href, fala = document.getElementById('fala');
 const prazo = setTimeout(() => { fala.textContent = 'Está demorando. São uns 20 MB na primeira vez. Se não abrir, tente no Chrome, no Edge ou no Safari atual.'; }, 25000);
+tocaAbertura(window, () => !!document.querySelector('.monaco-workbench .part.editor'));
 globalThis._VSCODE_FILE_ROOT = `${B}out/`;
 const PROJETO = { scheme: 'vscode-userdata', authority: '', path: '/User/meu-projeto', query: '', fragment: '' };
 try {
@@ -19,7 +21,7 @@ try {
 			if (o?.reuse) { location.href = u.href; return true; } return !!window.open(u.href, '_blank'); } },
 		secretStorageProvider: { type: 'persisted', get: async k => segredos()[k], set: async (k, v) => muda(s => { s[k] = v; }), delete: async k => muda(s => { delete s[k]; }), keys: async () => Object.keys(segredos()) },
 		windowIndicator: { label: '$(globe) Navegador', tooltip: 'Batuta no navegador: sem terminal e sem Git' },
-		configurationDefaults: { 'chat.disableAIFeatures': true, 'workbench.secondarySideBar.defaultVisibility': 'visible', 'workbench.welcomePage.extraAnnouncements': false },
+		configurationDefaults: { 'chat.disableAIFeatures': true, 'workbench.secondarySideBar.defaultVisibility': 'visible', 'workbench.welcomePage.extraAnnouncements': false, 'workbench.startupEditor': 'none', 'window.menuBarVisibility': 'classic' },
 	});
 	clearTimeout(prazo); document.getElementById('abre').remove();
 } catch (e) { clearTimeout(prazo); console.error(e); fala.textContent = 'Não abriu neste navegador. Atualize o navegador ou use a versão para computador.'; }

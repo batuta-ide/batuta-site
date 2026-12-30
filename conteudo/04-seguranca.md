@@ -31,4 +31,8 @@ Em pasta não confiável, os agentes não rodam comandos, não ligam MCP e não 
 
 ## Para onde vai o seu código
 
-Do seu computador direto para o provedor que você escolheu. A Batuta não tem conta, não tem servidor no meio e não coleta uso. Com Ollama ou LM Studio, nada sai do computador. As chaves ficam no cofre do sistema.
+Do seu computador direto para o provedor que você escolheu. A Batuta não tem conta, não tem servidor no meio e não coleta uso. Com um modelo baixado, ou com Ollama ou LM Studio, a conversa não sai do computador. As chaves ficam no cofre do sistema.
+
+## Contas de IA conectadas
+
+Ao entrar com uma conta, quem trabalha é o programa oficial da empresa. Ele tem as próprias ferramentas e lê o projeto por conta própria. A Batuta decide o que ele pede para mudar ou rodar, com as mesmas regras de licença acima, e mostra tudo na conversa. O que ele faz sem pedir segue as regras do fabricante.

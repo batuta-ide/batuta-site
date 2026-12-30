@@ -6,7 +6,7 @@ Tudo é JSON. Abra com **Preferências: Abrir as Configurações do Usuário (JS
 
 | Configuração | Padrão | O que faz |
 |---|---|---|
-| `batuta.modelo` | vazio | Modelo dos agentes, no formato `provedor/modelo`, por exemplo `anthropic/claude-opus-5-6` ou `ollama/qwen3-coder`. Vazio usa o que você escolheu no painel. |
+| `batuta.modelo` | vazio | Modelo dos agentes, no formato `provedor/modelo`, por exemplo `anthropic/claude-opus-5-6`, `local/nome-do-modelo` ou `conta/claude-acp`. Vazio usa o que você escolheu na Central. |
 | `batuta.esforco` | "padrao" | Quanto o modelo pensa antes de responder. Vale para os modelos Claude. Valores: `padrao`, `low`, `medium`, `high`, `xhigh`, `max`. |
 | `batuta.maximoDeSaida` | 0 | Máximo de tokens por resposta. 0 usa o padrão do provedor. |
 | `batuta.provedores` | vazio | Outros provedores, compatíveis com a API da OpenAI ou da Anthropic. Um `id` igual ao de um pronto muda aquele. A chave não vai aqui: use o comando **Batuta: Provedores e chaves**. |
@@ -48,6 +48,26 @@ Tudo é JSON. Abra com **Preferências: Abrir as Configurações do Usuário (JS
 | `batuta.commit.modelo` | vazio | Modelo da mensagem de commit. Vazio usa o dos agentes. |
 | `batuta.commit.instrucoes` | vazio | Como você quer as mensagens de commit, por exemplo `Conventional Commits, em português`. |
 | `batuta.atalhoDeSelecao` | false | Faz Ctrl+Shift+L (Cmd+Shift+L) pôr a seleção na conversa. Desligado, o atalho continua sendo o do VS Code: selecionar todas as ocorrências. |
+
+## Modelos locais
+
+| Configuração | Padrão | O que faz |
+|---|---|---|
+| `batuta.locais.pasta` | vazio | Pasta dos modelos baixados. Vazio usa a pasta de dados da Batuta. Vale depois de reiniciar. |
+| `batuta.locais.contexto` | 0 | Tamanho da conversa que o modelo enxerga, em tokens. 0 ajusta sozinho à memória livre. |
+| `batuta.locais.minutosParado` | 10 | Depois de quantos minutos sem uso o modelo sai da memória. |
+| `batuta.locais.simultaneos` | 1 | Quantos modelos podem ficar na memória ao mesmo tempo. |
+| `batuta.locais.placaDeVideo` | "automatico" | Como o motor usa a placa de vídeo. Valores: `automatico`, `vulkan`. |
+| `batuta.locais.argumentos` | vazio | Argumentos a mais para o `llama-server`. |
+
+## GitHub e skills
+
+| Configuração | Padrão | O que faz |
+|---|---|---|
+| `batuta.copia.automatica` | false | Guarda uma cópia das configurações no seu repositório privado `batuta-backup`, uma vez por dia. |
+| `batuta.copia.conversas` | false | Inclui o texto das conversas na cópia. Ele pode ter partes do seu código. |
+| `batuta.skills.deOutrosEditores` | true | Usa também as skills, os comandos e os agentes das pastas `.claude`, `.cursor`, `.agents` e `.codex`. |
+| `batuta.ganchos` | vazio | Comandos que rodam sozinhos. Exemplo: `{ "depoisDeEditar": "npx prettier --write {arquivo}", "aoTerminar": "npm test" }` |
 
 ## Exemplo
 
