@@ -1,0 +1,421 @@
+# Instalar
+
+Baixe em [batuta.77-216-203-35.sslip.io/baixar](https://batuta.77-216-203-35.sslip.io/baixar) ou nas [versões do GitHub](https://github.com/estevam5s/batuta/releases). Cada arquivo tem o SHA-256 ao lado.
+
+## macOS
+
+Abra o `.dmg` e arraste a Batuta para Aplicativos. Há uma versão para chip Apple (arm64) e uma para Intel (x64).
+
+A Batuta ainda não tem o certificado pago da Apple, então o macOS avisa na primeira vez que não conseguiu verificar o programa. Para abrir: Ajustes do Sistema, Privacidade e Segurança, botão **Abrir Mesmo Assim**. Quem prefere o terminal pode usar:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Batuta.app
+```
+
+## Windows
+
+Rode o instalador `BatutaUserSetup` (só para você, sem pedir administrador) ou `BatutaSetup` (para todos os usuários). O `.zip` funciona sem instalar.
+
+O instalador também não tem certificado pago. Se o SmartScreen aparecer, clique em **Mais informações** e em **Executar assim mesmo**, depois de conferir o SHA-256.
+
+## Linux
+
+| Sistema | Arquivo | Como instalar |
+|---|---|---|
+| Debian, Ubuntu, Mint | `.deb` | `sudo apt install ./batuta_*.deb` |
+| Fedora, openSUSE | `.rpm` | `sudo dnf install ./batuta-*.rpm` |
+| Arch, Manjaro | `.pkg.tar.zst` | `sudo pacman -U batuta-*.pkg.tar.zst` |
+| Qualquer um | `.AppImage` | `chmod +x Batuta-*.AppImage` e abrir |
+| Qualquer um | `.tar.gz` | descompactar e rodar `bin/batuta` |
+
+## iPhone e iPad
+
+O iOS não deixa um aplicativo rodar um editor completo com terminal, por isso não existe instalador. A [Batuta no navegador](https://batuta.77-216-203-35.sslip.io/web/) abre no Safari: edita arquivos e conversa com os agentes, sem terminal, sem Git e sem servidores MCP locais.
+
+## Português
+
+A interface segue o idioma do sistema. Na primeira abertura ela aparece em inglês; da segunda em diante, em português.
+
+## Trazer o que você já usa
+
+As extensões vêm do [Open VSX](https://open-vsx.org). Os arquivos `settings.json` e `keybindings.json` do VS Code funcionam sem mudança: copie para a pasta `User` da Batuta.
+
+---
+
+# Primeiros passos
+
+1. **Abra uma pasta.** Os agentes só enxergam a pasta aberta.
+2. **Escolha de onde vem a IA.** Comando **Batuta: Provedores e chaves**. Cole a chave de um provedor, ou use o Ollama ou o LM Studio, que rodam no seu computador e não pedem chave.
+3. **Escreva o que quer** no painel Agentes, à direita. Exemplo: `Conserte o teste que falha em @src/preco.js`.
+
+O agente lê, muda os arquivos e pede licença para rodar comandos. No fim, o quadro acima da caixa mostra os arquivos mudados: **Manter** ou **Desfazer**, um por um ou todos.
+
+## Na caixa de escrever
+
+| Faça | Acontece |
+|---|---|
+| `@` | cita um arquivo do projeto |
+| `/` | abre os comandos prontos: revisar, testes, explicar, documentar, compactar |
+| colar uma imagem | vai junto, para modelos que enxergam |
+| arrastar um arquivo do Explorador com Shift | anexa o arquivo |
+| escrever enquanto ele trabalha | entra na fila e é lido no próximo passo |
+| `Esc` | para o agente |
+
+## Voltar atrás
+
+Passe o mouse sobre uma mensagem sua e clique na seta. A conversa e os arquivos voltam ao ponto em que estavam antes dela.
+
+---
+
+# Agentes
+
+| Agente | O que faz | Muda arquivos |
+|---|---|---|
+| Regente | conduz: faz, ou divide a tarefa com os outros | sim |
+| Explorador | lê o projeto e explica como algo funciona | não |
+| Construtor | escreve código a partir de uma tarefa fechada | sim |
+| Revisor | procura defeitos e diz como provar cada um | não |
+| Testador | escreve e roda testes | sim |
+| Documentador | escreve documentação a partir do código | sim |
+
+Quando o Regente divide o trabalho, os outros rodam ao mesmo tempo (até 4, em `batuta.agentes.simultaneos`). Cada um começa do zero, só com a tarefa que recebeu. Dois agentes nunca gravam o mesmo arquivo ao mesmo tempo, e nenhum grava por cima de uma mudança que não leu.
+
+## Crie os seus
+
+Comando **Batuta: Agentes do projeto**. Ele abre `.batuta/agentes.json`, com ajuda enquanto você digita:
+
+```jsonc
+{
+	"agentes": [
+		{
+			"nome": "Tradutor",
+			"cor": "#3DD68C",
+			"descricao": "Traduz os textos da interface e confere se nada ficou de fora.",
+			"instrucoes": "Traduza só os textos que a pessoa vê. Não mude chaves nem nomes de variáveis.",
+			"ferramentas": ["list_files", "read_file", "search", "edit_file"],
+			"modelo": "anthropic/claude-haiku-5-5"
+		}
+	]
+}
+```
+
+- `descricao` é o que o Regente lê para decidir quem chamar.
+- Sem `ferramentas`, o agente pode usar todas. Com a lista, só aquelas.
+- Um nome igual ao de um agente pronto muda aquele agente.
+
+## Ferramentas
+
+| Nome | O que faz |
+|---|---|
+| `list_files`, `read_file`, `search` | olhar o projeto |
+| `edit_file`, `write_file`, `delete_file` | mudar arquivos |
+| `run_command` | rodar um comando no terminal do sistema |
+| `diagnostics` | ver os erros que o editor aponta |
+| `git_diff` | ver o que mudou no Git |
+| `fetch_url` | abrir uma página |
+| `update_plan`, `ask_user` | mostrar o plano e perguntar |
+| `delegate` | chamar outros agentes |
+
+## Modos
+
+| Modo | O que o agente pode |
+|---|---|
+| Agente | ler, mudar arquivos e rodar comandos |
+| Planejar | só ler, e entregar um plano |
+| Perguntar | só ler, e responder |
+
+---
+
+# O que o agente pode fazer sozinho
+
+A configuração `batuta.aprovacao.modo` tem três valores:
+
+| Valor | Editar arquivos | Rodar comandos |
+|---|---|---|
+| `perguntar` | pergunta | pergunta |
+| `editar` (padrão) | faz | pergunta |
+| `tudo` | faz | faz |
+
+## Sempre pergunta
+
+Mesmo no modo `tudo`:
+
+- comandos que apagam pastas, pedem administrador, forçam envio no Git, baixam e executam programas ou publicam algo;
+- ler arquivos que costumam guardar senhas, como `.env` e chaves privadas, porque o conteúdo iria para o provedor da IA;
+- mudar `.git`, `.vscode`, `.batuta`, `.github/workflows` e outros arquivos que decidem o que o editor e o Git executam.
+
+## O projeto não dá permissão a si mesmo
+
+As configurações de aprovação, provedores e servidores MCP globais só valem nas **suas** configurações. O `settings.json` de um projeto baixado não consegue mudá-las. Um servidor MCP pedido pelo projeto só liga depois do seu sim, e pede de novo se o arquivo mudar.
+
+Em pasta não confiável, os agentes não rodam comandos, não ligam MCP e não leem agentes nem regras do projeto.
+
+## Limites que você precisa conhecer
+
+- Comando liberado roda com os seus poderes no computador. Não existe uma caixa isolada: leia antes de permitir.
+- A lista de comandos perigosos pega os casos comuns, não todos.
+- Um texto dentro de um arquivo ou página pode tentar enganar o modelo. Os agentes são instruídos a não obedecer, mas isso não é garantia.
+- **Desfazer** cobre os arquivos que o agente mudou pelas ferramentas, não o que um comando fez.
+
+## Para onde vai o seu código
+
+Do seu computador direto para o provedor que você escolheu. A Batuta não tem conta, não tem servidor no meio e não coleta uso. Com Ollama ou LM Studio, nada sai do computador. As chaves ficam no cofre do sistema.
+
+---
+
+# IA dentro do editor
+
+## Editar no lugar
+
+Selecione o código, aperte `Ctrl+I` (`Cmd+I` no Mac) e escreva o pedido. O trecho novo aparece marcado:
+
+- `Ctrl+Enter` mantém;
+- `Esc` desfaz;
+- **Ajustar o pedido** refaz com outro texto.
+
+Sem seleção, a IA escreve no ponto do cursor.
+
+## Completar enquanto digita
+
+Vem desligado, porque cada pausa ao digitar é um pedido que o provedor pode cobrar. Ligue com o comando **Batuta: Ligar ou desligar o completar com IA** e escolha um modelo rápido em `batuta.completar.modelo`. `Tab` aceita.
+
+## Consertar um erro
+
+Na lâmpada de um erro sublinhado, escolha **Consertar com o agente**.
+
+## Mensagem de commit
+
+No painel de Controle do Código-Fonte, o botão de brilho escreve a mensagem a partir do que está preparado, no estilo das últimas mensagens do repositório. Arquivos `.env` e chaves não entram no pedido.
+
+## Terminal
+
+Selecione a saída no terminal, clique com o botão direito e escolha **Pôr na conversa dos agentes**.
+
+---
+
+# Regras do projeto
+
+Um texto que os agentes leem em toda conversa. Comando **Batuta: Regras do projeto**, que cria `.batuta/regras.md`.
+
+A Batuta também lê o que você já tem, sem precisar converter:
+
+| Arquivo | De onde vem |
+|---|---|
+| `AGENTS.md` | padrão usado por vários agentes |
+| `CLAUDE.md` | Claude Code |
+| `.cursorrules` | Cursor |
+| `.cursor/rules/*.mdc` com `alwaysApply: true` | Cursor |
+
+Regras suas, para todos os projetos, ficam na configuração `batuta.regras`.
+
+Boas regras são curtas e dizem o que o código não mostra: como rodar os testes, o que nunca mudar, qual biblioteca usar e qual evitar.
+
+---
+
+# Servidores MCP
+
+O MCP dá ferramentas novas aos agentes: banco de dados, navegador, chamados e o que mais existir.
+
+Comando **Batuta: Servidores MCP**, depois **Editar**. O arquivo é `.batuta/mcp.json`:
+
+```jsonc
+{
+	"servidores": {
+		"banco": { "comando": "npx", "args": ["-y", "nome-do-servidor"], "env": { "MODO": "leitura" } },
+		"interno": { "url": "https://exemplo.com/mcp", "cabecalhos": { "x-time": "loja" } }
+	}
+}
+```
+
+O formato `mcpServers` de outros editores também é aceito. Servidores para todos os projetos ficam em `batuta.mcp`, nas suas configurações.
+
+Cada ferramenta MCP pede licença antes de rodar. **Sempre permitir** guarda a escolha em `batuta.aprovacao.mcpPermitidos`.
+
+Não escreva senhas em `.batuta/mcp.json`: ele costuma ir para o Git.
+
+---
+
+# Provedores de IA
+
+| Provedor | Chave |
+|---|---|
+| Anthropic (Claude) | sim |
+| OpenAI | sim |
+| Google Gemini | sim |
+| OpenRouter | sim |
+| NVIDIA NIM | sim |
+| Groq | sim |
+| DeepSeek | sim |
+| Mistral | sim |
+| Ollama | não, roda no seu computador |
+| LM Studio | não, roda no seu computador |
+
+O uso é cobrado pelo provedor, na sua conta. A Batuta não cobra nada.
+
+## Outro provedor
+
+Qualquer serviço compatível com a API da OpenAI ou da Anthropic serve:
+
+```jsonc
+"batuta.provedores": [
+	{ "id": "empresa", "nome": "IA da empresa", "url": "https://ia.exemplo.com/v1", "tipo": "openai" }
+]
+```
+
+A chave não vai nesse arquivo. Depois de salvar, use **Batuta: Provedores e chaves**. Ela fica presa ao endereço: se a `url` mudar para outro servidor, a chave antiga não é enviada.
+
+## Qual modelo escolher
+
+Os agentes precisam de um modelo que saiba chamar ferramentas. Modelos pequenos do próprio computador respondem perguntas bem, mas costumam se perder em tarefas longas.
+
+---
+
+# Configurações
+
+Tudo é JSON. Abra com **Preferências: Abrir as Configurações do Usuário (JSON)** ou pela tela de configurações, procurando por `batuta`. As configurações do VS Code continuam valendo.
+
+## Modelo
+
+| Configuração | Padrão | O que faz |
+|---|---|---|
+| `batuta.modelo` | vazio | Modelo dos agentes, no formato `provedor/modelo`, por exemplo `anthropic/claude-opus-5-6` ou `ollama/qwen3-coder`. Vazio usa o que você escolheu no painel. |
+| `batuta.esforco` | "padrao" | Quanto o modelo pensa antes de responder. Vale para os modelos Claude. Valores: `padrao`, `low`, `medium`, `high`, `xhigh`, `max`. |
+| `batuta.maximoDeSaida` | 0 | Máximo de tokens por resposta. 0 usa o padrão do provedor. |
+| `batuta.provedores` | vazio | Outros provedores, compatíveis com a API da OpenAI ou da Anthropic. Um `id` igual ao de um pronto muda aquele. A chave não vai aqui: use o comando **Batuta: Provedores e chaves**. |
+| `batuta.idiomaDasRespostas` | vazio | Idioma das respostas, por exemplo `português do Brasil`. Vazio responde no idioma em que você escreve. |
+
+## Aprovação
+
+| Configuração | Padrão | O que faz |
+|---|---|---|
+| `batuta.aprovacao.modo` | "editar" | O que os agentes fazem sem perguntar. Comandos perigosos (apagar pastas, `sudo`, forçar envio no Git, publicar) e arquivos com segredos **sempre** perguntam. Valores: `perguntar`, `editar`, `tudo`. |
+| `batuta.aprovacao.comandosPermitidos` | 11 itens | Comandos que rodam sem perguntar. `npm test` libera também `npm test -- algo`, mas nunca um comando emendado com `&&`, `;` ou `\|`. |
+| `batuta.aprovacao.comandosBloqueados` | vazio | Comandos que os agentes nunca rodam. Basta o comando conter o texto. |
+| `batuta.aprovacao.sitesPermitidos` | 4 itens | Sites que os agentes abrem sem perguntar. Vale também para os subdomínios. |
+| `batuta.aprovacao.mcpPermitidos` | vazio | Ferramentas MCP que rodam sem perguntar, no formato `servidor/ferramenta`. |
+
+## Agentes
+
+| Configuração | Padrão | O que faz |
+|---|---|---|
+| `batuta.modoInicial` | "agente" | Modo de uma conversa nova. Valores: `agente`, `planejar`, `perguntar`. |
+| `batuta.agentes.simultaneos` | 4 | Quantos agentes trabalham ao mesmo tempo quando um divide a tarefa. |
+| `batuta.agentes.maximoDePassos` | 80 | Depois de quantos passos o agente para e espera você. |
+| `batuta.regras` | vazio | Regras suas, válidas em todos os projetos. As regras de cada projeto ficam em `.batuta/regras.md`; `AGENTS.md`, `CLAUDE.md`, `.cursorrules` e `.cursor/rules` também são lidos. |
+| `batuta.contexto.arquivoAberto` | true | Conta ao agente qual arquivo está aberto e onde está o cursor. |
+| `batuta.contexto.limite` | 150000 | Quando a conversa passa deste número de tokens, ela é resumida sozinha para caber no modelo. |
+| `batuta.conversasGuardadas` | 60 | Quantas conversas guardar por projeto. |
+| `batuta.avisos` | true | Avisa quando um agente termina ou espera você fora da tela. |
+| `batuta.mcp` | vazio | Servidores MCP de todos os projetos. Os de um projeto ficam em `.batuta/mcp.json`. |
+
+## Editor
+
+| Configuração | Padrão | O que faz |
+|---|---|---|
+| `batuta.edicao.modelo` | vazio | Modelo da edição em linha. Vazio usa o dos agentes. |
+| `batuta.completar.ligado` | false | Sugere código enquanto você digita. Cada pausa faz um pedido ao modelo, que pode ser cobrado. |
+| `batuta.completar.modelo` | vazio | Modelo do completar. Prefira um rápido. Vazio usa o dos agentes. |
+| `batuta.completar.espera` | 400 | Milissegundos sem digitar antes de pedir uma sugestão. |
+| `batuta.completar.linguagensDesligadas` | 2 itens | Linguagens sem sugestão. |
+| `batuta.commit.modelo` | vazio | Modelo da mensagem de commit. Vazio usa o dos agentes. |
+| `batuta.commit.instrucoes` | vazio | Como você quer as mensagens de commit, por exemplo `Conventional Commits, em português`. |
+| `batuta.atalhoDeSelecao` | false | Faz Ctrl+Shift+L (Cmd+Shift+L) pôr a seleção na conversa. Desligado, o atalho continua sendo o do VS Code: selecionar todas as ocorrências. |
+
+## Exemplo
+
+```jsonc
+{
+	"batuta.modelo": "anthropic/claude-opus-5-6",
+	"batuta.aprovacao.modo": "editar",
+	"batuta.aprovacao.comandosPermitidos": ["npm test", "npm run lint", "git status", "git diff"],
+	"batuta.agentes.simultaneos": 4,
+	"batuta.completar.ligado": true,
+	"batuta.completar.modelo": "anthropic/claude-haiku-5-5"
+}
+```
+
+---
+
+# Atalhos e comandos
+
+Os atalhos do VS Code são os mesmos. Estes são os da Batuta:
+
+| Atalho | No Mac | O que faz |
+|---|---|---|
+| `Ctrl+I` | `Cmd+I` | Editar com IA |
+| `Ctrl+Alt+I` | `Ctrl+Cmd+I` | Abrir os agentes |
+| `Ctrl+Shift+L` | `Cmd+Shift+L` | Pôr na conversa, se `batuta.atalhoDeSelecao` estiver ligado |
+| `Ctrl+Enter` | `Cmd+Enter` | Manter a edição da IA |
+| `Esc` | `Esc` | Desfazer a edição da IA |
+| `Ctrl+N` | `Cmd+N` | Nova conversa, com o painel em foco |
+
+## Comandos
+
+Abra a paleta com `Ctrl+Shift+P` (`Cmd+Shift+P`) e escreva `Batuta`.
+
+- Abrir os agentes
+- Nova conversa
+- Perguntar aos agentes
+- Parar o agente
+- Resumir a conversa
+- Editar com IA
+- Explicar
+- Escrever testes
+- Revisar mudanças do Git
+- Consertar os problemas deste arquivo
+- Pôr na conversa
+- Anexar à conversa dos agentes
+- Escrever mensagem de commit com IA
+- Ligar ou desligar o completar com IA
+- Escolher o modelo
+- Provedores e chaves
+- Agentes do projeto (.batuta/agentes.json)
+- Regras do projeto (.batuta/regras.md)
+- Servidores MCP
+- Configurações dos agentes
+- Ver o registro
+
+---
+
+# Como a Batuta é feita
+
+A base é o [Code - OSS](https://github.com/microsoft/vscode), o código aberto do VS Code (licença MIT), montado com os scripts do [VSCodium](https://github.com/VSCodium/vscodium) (MIT), sem telemetria. Por cima vão a marca, os agentes, o português e a linguagem Aft.
+
+```mermaid
+flowchart LR
+  A[Code - OSS] --> C[Montagem no GitHub Actions]
+  B[Scripts do VSCodium] --> C
+  D[extensoes/batuta-agentes] --> C
+  E[idioma-pt-br e aft-language] --> C
+  C --> F[macOS, Windows, Linux, Arch e web]
+```
+
+## Pastas
+
+| Pasta | O que tem |
+|---|---|
+| `extensoes/batuta-agentes` | os agentes, em JavaScript puro, sem dependências |
+| `extensoes/batuta-agentes/nucleo` | provedores, laço do agente, regras de aprovação e MCP; não conhece o editor, por isso é fácil de testar |
+| `extensoes/idioma-pt-br` | traduções do projeto [vscode-loc](https://github.com/microsoft/vscode-loc) (MIT) |
+| `extensoes/aft-language` | a extensão da [linguagem Aft](https://aft-lang.com.br) |
+| `marca` | logo e gerador dos ícones |
+| `patches` | mudanças no código do editor |
+| `.github/workflows/montar.yml` | a montagem de todos os sistemas |
+
+## Mexer nos agentes
+
+Não é preciso compilar o editor:
+
+```sh
+cd extensoes/batuta-agentes
+node --test testes/*.test.mjs
+batuta --extensionDevelopmentPath="$PWD"
+node empacota.mjs   # atualiza o arquivo da versão web
+```
+
+## Montar
+
+```sh
+gh workflow run montar.yml -f so=linux
+gh workflow run montar.yml -f so=tudo -f publicar=true
+```

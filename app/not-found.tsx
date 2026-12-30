@@ -1,0 +1,2 @@
+import { Botao } from '@/componentes/moldura';
+export default () => <div className="vazio"><div><img src="/arte/explorador.webp" alt="" width={260} height={260} style={{ margin: '0 auto' }} /><h1 className="g" style={{ fontSize: 54 }}>O Explorador não achou</h1><p style={{ margin: '10px 0 26px' }}>Esta página não existe ou mudou de lugar.</p><div className="bs"><Botao href="/" t="Ir para o início" /><Botao href="/docs/" t="Documentação" vazado /></div></div></div>;

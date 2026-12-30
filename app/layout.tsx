@@ -1,0 +1,8 @@
+import type { Metadata, Viewport } from 'next'; import './globals.css';
+import { Topo, Pe } from '@/componentes/moldura'; import { Efeitos } from '@/componentes/efeitos'; import ChatSistema from '@/componentes/chat-sistema'; import Abertura from '@/componentes/abertura'; import { SITE, VERSAO } from '@/lib/dados';
+const d = 'Editor de código para macOS, Windows e Linux com uma equipe de agentes de IA que lê, escreve, testa e revisa o seu projeto. Gratuito e de código aberto.';
+export const metadata: Metadata = { metadataBase: new URL(SITE), title: { default: 'Batuta: o editor de código com uma equipe de IA', template: '%s | Batuta' }, description: d, icons: { icon: '/marca/batuta-quadro.svg', apple: '/marca/apple.png' }, openGraph: { siteName: 'Batuta', locale: 'pt_BR', type: 'website', images: [{ url: '/marca/tela.png', width: 1200, height: 630 }] }, twitter: { card: 'summary_large_image' }, manifest: '/site.webmanifest' };
+export const viewport: Viewport = { themeColor: '#101435' };
+export default function Raiz({ children }: { children: React.ReactNode }) {
+	return <html lang="pt-BR" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'Batuta', applicationCategory: 'DeveloperApplication', operatingSystem: 'macOS, Windows, Linux', softwareVersion: VERSAO.versao, description: d, url: SITE, license: 'https://opensource.org/license/mit', offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' } }) }} /></head><body><Abertura /><Topo /><main>{children}</main><Pe /><Efeitos /><ChatSistema /></body></html>;
+}

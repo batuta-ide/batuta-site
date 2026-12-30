@@ -1,0 +1,25 @@
+# Batuta
+
+> Editor de código para macOS, Windows e Linux com uma equipe de agentes de IA. Base: Code - OSS (o código aberto do VS Code). Licença MIT, gratuita, em português do Brasil.
+
+Fatos: seis agentes prontos (Regente, Explorador, Construtor, Revisor, Testador, Documentador); treze ferramentas mais as do MCP; dez provedores prontos, dois deles locais (Ollama e LM Studio); configurações em JSON; agentes do projeto em .batuta/agentes.json; regras em .batuta/regras.md, AGENTS.md, CLAUDE.md ou .cursorrules. Não há servidor da Batuta entre o computador e o provedor de IA. Não há aplicativo nativo para iOS; há uma versão web sem terminal.
+
+## Documentação
+
+- [Instalar](https://batuta.77-216-203-35.sslip.io/docs/instalar/): Baixe em batuta.77-216-203-35.sslip.io/baixar ou nas versões do GitHub. Cada arquivo tem o SHA-256 ao lado.
+- [Primeiros passos](https://batuta.77-216-203-35.sslip.io/docs/comecar/): 1. Abra uma pasta. Os agentes só enxergam a pasta aberta.
+- [Agentes](https://batuta.77-216-203-35.sslip.io/docs/agentes/): Quando o Regente divide o trabalho, os outros rodam ao mesmo tempo (até 4, em batuta.agentes.simultaneos). Cada um começa do zero, só com a tarefa que recebeu. Dois agentes nunca g
+- [O que o agente pode fazer sozinho](https://batuta.77-216-203-35.sslip.io/docs/seguranca/): A configuração batuta.aprovacao.modo tem três valores:
+- [IA dentro do editor](https://batuta.77-216-203-35.sslip.io/docs/editor/): Selecione o código, aperte Ctrl+I (Cmd+I no Mac) e escreva o pedido. O trecho novo aparece marcado:
+- [Regras do projeto](https://batuta.77-216-203-35.sslip.io/docs/regras/): Um texto que os agentes leem em toda conversa. Comando Batuta: Regras do projeto, que cria .batuta/regras.md.
+- [Servidores MCP](https://batuta.77-216-203-35.sslip.io/docs/mcp/): O MCP dá ferramentas novas aos agentes: banco de dados, navegador, chamados e o que mais existir.
+- [Provedores de IA](https://batuta.77-216-203-35.sslip.io/docs/provedores/): O uso é cobrado pelo provedor, na sua conta. A Batuta não cobra nada.
+- [Configurações](https://batuta.77-216-203-35.sslip.io/docs/configuracoes/): Tudo é JSON. Abra com Preferências: Abrir as Configurações do Usuário (JSON) ou pela tela de configurações, procurando por batuta. As configurações do VS Code continuam valendo.
+- [Atalhos e comandos](https://batuta.77-216-203-35.sslip.io/docs/atalhos/): Os atalhos do VS Code são os mesmos. Estes são os da Batuta:
+- [Como a Batuta é feita](https://batuta.77-216-203-35.sslip.io/docs/desenvolver/): A base é o Code - OSS, o código aberto do VS Code (licença MIT), montado com os scripts do VSCodium (MIT), sem telemetria. Por cima vão a marca, os agentes, o português e a linguag
+
+## Mais
+
+- [Baixar](https://batuta.77-216-203-35.sslip.io/baixar/): instaladores com SHA-256
+- [Código](https://github.com/estevam5s/batuta)
+- [Tudo em um arquivo](https://batuta.77-216-203-35.sslip.io/llms-full.txt)

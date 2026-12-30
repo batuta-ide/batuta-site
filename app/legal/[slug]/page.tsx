@@ -1,0 +1,6 @@
+import type { Metadata } from 'next'; import { LEGAL, DATA } from '@/lib/legal'; import { LEGAIS } from '@/lib/dados';
+type P = { params: Promise<{ slug: string }> }; const nome = (s: string) => LEGAIS.find(x => x[0] === s)![1];
+export const dynamicParams = false; export const generateStaticParams = () => LEGAIS.map(([slug]) => ({ slug }));
+export async function generateMetadata({ params }: P): Promise<Metadata> { const { slug } = await params; return { title: nome(slug), description: LEGAL[slug].resumo, alternates: { canonical: `/legal/${slug}/` } }; }
+const T = ({ t }: { t: string }) => <p>{t.split(/(\[[^\]]+\]\([^)]+\))/).map((x, i) => { const m = x.match(/^\[(.+)\]\((.+)\)$/); return m ? <a key={i} href={m[2]}>{m[1]}</a> : x; })}</p>;
+export default async function Pagina({ params }: P) { const { slug } = await params, d = LEGAL[slug]; return <div className="c dx"><aside><nav aria-label="Documentos">{LEGAIS.map(([s, t]) => <a key={s} href={`/legal/${s}/`} className={s === slug ? 'on' : ''}>{t}</a>)}</nav></aside><article className="doc"><h1>{nome(slug)}</h1><p>{d.resumo} Em vigor desde {DATA}.</p>{d.s.map(([h, ...p]) => <div key={h}><h2>{h}</h2>{p.map(t => <T key={t} t={t} />)}</div>)}</article></div>; }

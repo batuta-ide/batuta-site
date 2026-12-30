@@ -1,0 +1,63 @@
+# Configurações
+
+Tudo é JSON. Abra com **Preferências: Abrir as Configurações do Usuário (JSON)** ou pela tela de configurações, procurando por `batuta`. As configurações do VS Code continuam valendo.
+
+## Modelo
+
+| Configuração | Padrão | O que faz |
+|---|---|---|
+| `batuta.modelo` | vazio | Modelo dos agentes, no formato `provedor/modelo`, por exemplo `anthropic/claude-opus-5-6` ou `ollama/qwen3-coder`. Vazio usa o que você escolheu no painel. |
+| `batuta.esforco` | "padrao" | Quanto o modelo pensa antes de responder. Vale para os modelos Claude. Valores: `padrao`, `low`, `medium`, `high`, `xhigh`, `max`. |
+| `batuta.maximoDeSaida` | 0 | Máximo de tokens por resposta. 0 usa o padrão do provedor. |
+| `batuta.provedores` | vazio | Outros provedores, compatíveis com a API da OpenAI ou da Anthropic. Um `id` igual ao de um pronto muda aquele. A chave não vai aqui: use o comando **Batuta: Provedores e chaves**. |
+| `batuta.idiomaDasRespostas` | vazio | Idioma das respostas, por exemplo `português do Brasil`. Vazio responde no idioma em que você escreve. |
+
+## Aprovação
+
+| Configuração | Padrão | O que faz |
+|---|---|---|
+| `batuta.aprovacao.modo` | "editar" | O que os agentes fazem sem perguntar. Comandos perigosos (apagar pastas, `sudo`, forçar envio no Git, publicar) e arquivos com segredos **sempre** perguntam. Valores: `perguntar`, `editar`, `tudo`. |
+| `batuta.aprovacao.comandosPermitidos` | 11 itens | Comandos que rodam sem perguntar. `npm test` libera também `npm test -- algo`, mas nunca um comando emendado com `&&`, `;` ou `\|`. |
+| `batuta.aprovacao.comandosBloqueados` | vazio | Comandos que os agentes nunca rodam. Basta o comando conter o texto. |
+| `batuta.aprovacao.sitesPermitidos` | 4 itens | Sites que os agentes abrem sem perguntar. Vale também para os subdomínios. |
+| `batuta.aprovacao.mcpPermitidos` | vazio | Ferramentas MCP que rodam sem perguntar, no formato `servidor/ferramenta`. |
+
+## Agentes
+
+| Configuração | Padrão | O que faz |
+|---|---|---|
+| `batuta.modoInicial` | "agente" | Modo de uma conversa nova. Valores: `agente`, `planejar`, `perguntar`. |
+| `batuta.agentes.simultaneos` | 4 | Quantos agentes trabalham ao mesmo tempo quando um divide a tarefa. |
+| `batuta.agentes.maximoDePassos` | 80 | Depois de quantos passos o agente para e espera você. |
+| `batuta.regras` | vazio | Regras suas, válidas em todos os projetos. As regras de cada projeto ficam em `.batuta/regras.md`; `AGENTS.md`, `CLAUDE.md`, `.cursorrules` e `.cursor/rules` também são lidos. |
+| `batuta.contexto.arquivoAberto` | true | Conta ao agente qual arquivo está aberto e onde está o cursor. |
+| `batuta.contexto.limite` | 150000 | Quando a conversa passa deste número de tokens, ela é resumida sozinha para caber no modelo. |
+| `batuta.conversasGuardadas` | 60 | Quantas conversas guardar por projeto. |
+| `batuta.avisos` | true | Avisa quando um agente termina ou espera você fora da tela. |
+| `batuta.mcp` | vazio | Servidores MCP de todos os projetos. Os de um projeto ficam em `.batuta/mcp.json`. |
+
+## Editor
+
+| Configuração | Padrão | O que faz |
+|---|---|---|
+| `batuta.edicao.modelo` | vazio | Modelo da edição em linha. Vazio usa o dos agentes. |
+| `batuta.completar.ligado` | false | Sugere código enquanto você digita. Cada pausa faz um pedido ao modelo, que pode ser cobrado. |
+| `batuta.completar.modelo` | vazio | Modelo do completar. Prefira um rápido. Vazio usa o dos agentes. |
+| `batuta.completar.espera` | 400 | Milissegundos sem digitar antes de pedir uma sugestão. |
+| `batuta.completar.linguagensDesligadas` | 2 itens | Linguagens sem sugestão. |
+| `batuta.commit.modelo` | vazio | Modelo da mensagem de commit. Vazio usa o dos agentes. |
+| `batuta.commit.instrucoes` | vazio | Como você quer as mensagens de commit, por exemplo `Conventional Commits, em português`. |
+| `batuta.atalhoDeSelecao` | false | Faz Ctrl+Shift+L (Cmd+Shift+L) pôr a seleção na conversa. Desligado, o atalho continua sendo o do VS Code: selecionar todas as ocorrências. |
+
+## Exemplo
+
+```jsonc
+{
+	"batuta.modelo": "anthropic/claude-opus-5-6",
+	"batuta.aprovacao.modo": "editar",
+	"batuta.aprovacao.comandosPermitidos": ["npm test", "npm run lint", "git status", "git diff"],
+	"batuta.agentes.simultaneos": 4,
+	"batuta.completar.ligado": true,
+	"batuta.completar.modelo": "anthropic/claude-haiku-5-5"
+}
+```

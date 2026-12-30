@@ -1,0 +1,18 @@
+# Batuta: site, editor no navegador e as vistas dele. Apagar este arquivo tira tudo do ar.
+http:
+  middlewares:
+    batuta-limite: { rateLimit: { average: 200, burst: 600 } }
+  routers:
+    https-batuta:
+      rule: "Host(`batuta.77-216-203-35.sslip.io`) || Host(`batuta-editor.77-216-203-35.sslip.io`) || Host(`batuta-vistas.77-216-203-35.sslip.io`)"
+      service: batuta
+      entryPoints: [https]
+      middlewares: [batuta-limite]
+      tls: { certResolver: letsencrypt }
+    http-batuta:
+      rule: "Host(`batuta.77-216-203-35.sslip.io`) || Host(`batuta-editor.77-216-203-35.sslip.io`) || Host(`batuta-vistas.77-216-203-35.sslip.io`)"
+      service: batuta
+      entryPoints: [http]
+      middlewares: [redirect-to-https]
+  services:
+    batuta: { loadBalancer: { servers: [{ url: "http://batuta-site:8080" }] } }
