@@ -1,5 +1,7 @@
 # Automações
 
+![Modelos de automação prontos](../telas/automacoes.webp)
+
 Trabalho que roda sozinho enquanto o projeto está aberto. Crie pela Central, aba **Automações**, a partir de um modelo ou descrevendo em português: "todo dia às 18h, rode os testes e me avise no Telegram se falhar".
 
 Elas ficam em `.batuta/automacoes.json`, com ajuda enquanto você digita:

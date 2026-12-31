@@ -1,5 +1,7 @@
 # Primeiros passos
 
+![A conversa nova, com sugestões do que pedir](../telas/vazio.webp)
+
 1. **Abra uma pasta.** Os agentes só enxergam a pasta aberta. A tela inicial já traz os atalhos.
 2. **Escolha de onde vem a IA.** Botão **Conectar uma IA**: entre com a conta que você já tem, cole uma chave ou baixe um modelo para o seu computador. Veja [contas e provedores](08-provedores.md) e [modelos no computador](12-modelos-locais.md).
 3. **Escreva o que quer** no painel Agentes, à direita. Exemplo: `Conserte o teste que falha em @src/preco.js`.

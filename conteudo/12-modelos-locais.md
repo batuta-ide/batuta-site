@@ -1,5 +1,7 @@
 # Modelos no seu computador
 
+![Procura de modelos para baixar](../telas/modelos.webp)
+
 Central, aba **Modelos**. Dá para procurar entre os modelos abertos do [Hugging Face](https://huggingface.co) no formato GGUF, que são milhares.
 
 1. Procure pelo nome ou escolha um dos sugeridos.

@@ -5,6 +5,8 @@ const R = path.resolve(process.env.REPO || '../repo'), S = 'https://batuta.77-21
 if (fs.existsSync(`${R}/docs/guia`)) {
 	fs.rmSync(C, { recursive: true, force: true }); fs.mkdirSync(C, { recursive: true });
 	for (const f of fs.readdirSync(`${R}/docs/guia`).filter(f => /^\d+.*\.md$/.test(f))) { fs.copyFileSync(`${R}/docs/guia/${f}`, `${C}/${f}`); }
+	fs.mkdirSync('public/telas-docs', { recursive: true });
+	for (const f of fs.readdirSync(`${R}/docs/telas`).filter(f => f.endsWith('.webp'))) { fs.copyFileSync(`${R}/docs/telas/${f}`, `public/telas-docs/${f}`); }
 	fs.copyFileSync(`${R}/NOVIDADES.md`, `${C}/novidades.md`);
 }
 const docs = fs.readdirSync(C).filter(f => /^\d+/.test(f)).sort().map(f => { const t = fs.readFileSync(`${C}/${f}`, 'utf8'); return { slug: f.replace(/^\d+-|\.md$/g, ''), titulo: t.match(/^# (.+)/m)[1], t }; });

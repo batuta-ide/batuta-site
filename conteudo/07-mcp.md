@@ -1,5 +1,7 @@
 # Integrações e servidores MCP
 
+![A aba Integrações da Central](../telas/integracoes.webp)
+
 O MCP dá ferramentas novas aos agentes: banco de dados, tarefas, desenho, hospedagem e o que mais existir.
 
 A Central, aba **Integrações**, tem 92 prontas, separadas por assunto, e procura no registro oficial, com milhares. Ao adicionar, a Batuta pede só o que falta e diz onde achar. Quando a integração usa a sua conta, o botão **Entrar** abre a página no navegador.

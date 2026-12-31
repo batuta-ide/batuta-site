@@ -1,5 +1,7 @@
 # Contas e provedores de IA
 
+![A aba Contas da Central](../telas/contas.webp)
+
 Há três caminhos. Todos ficam na Central, aba **Contas**.
 
 ## Entrar com a conta que você já tem

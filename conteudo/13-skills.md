@@ -1,5 +1,7 @@
 # Skills e comandos
 
+![As skills que já vêm, ligadas](../telas/skills.webp)
+
 Uma skill é uma pasta com um arquivo `SKILL.md`: instruções que o agente abre só quando a tarefa pede.
 
 ## As que já vêm

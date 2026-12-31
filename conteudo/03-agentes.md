@@ -1,5 +1,7 @@
 # Agentes
 
+![Três agentes lendo o projeto ao mesmo tempo](../telas/equipe.webp)
+
 | Agente | O que faz | Muda arquivos |
 |---|---|---|
 | Regente | conduz: faz, ou divide a tarefa com os outros | sim |

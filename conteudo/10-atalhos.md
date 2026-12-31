@@ -1,5 +1,7 @@
 # Atalhos e comandos
 
+![A paleta da Batuta](../telas/paleta.webp)
+
 Os atalhos do VS Code são os mesmos. Estes são os da Batuta:
 
 | Atalho | No Mac | O que faz |

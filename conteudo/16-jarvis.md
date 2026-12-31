@@ -1,5 +1,7 @@
 # Jarvis e voz
 
+![A aba Jarvis e voz da Central](../telas/jarvis.webp)
+
 O Jarvis é o agente que conversa com você enquanto programa. Ele vê o que você acabou de mudar, o terminal e os erros do editor, e age com as mesmas regras de licença dos outros.
 
 ## Falar

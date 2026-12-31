@@ -10,6 +10,7 @@ export function html(md: string) {
 		.replace(/<h2>(.+?)<\/h2>/g, (_, t) => { partes.push({ id: id(t), t: t.replace(/<[^>]+>/g, '') }); return `<h2 id="${id(t)}"><a href="#${id(t)}">${t}</a></h2>`; })
 		.replace(/<table>/g, '<div class="rola" tabindex="0"><table>').replace(/<\/table>/g, '</table></div>')
 		.replace(/href="(?:docs\/guia\/)?\d+-([\w-]+)\.md(#[\w-]*)?"/g, (_, s, a = '') => `href="/docs/${s}/${a}"`)
+		.replace(/<img src="\.\.\/telas\/([\w-]+)\.webp" alt="([^"]*)">/g, '<img src="/telas-docs/$1.webp" alt="$2" loading="lazy" width="1600" height="1000" style="width:100%;height:auto;border-radius:10px">')
 		.replace(/href="https:\/\/batuta\.77-216-203-35\.sslip\.io/g, 'href="')
 		.replace(/href="https?:/g, m => `target="_blank" rel="noreferrer" ${m}`);
 	return { h, partes };

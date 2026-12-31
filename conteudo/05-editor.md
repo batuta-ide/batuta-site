@@ -1,5 +1,7 @@
 # IA dentro do editor
 
+![Trecho novo marcado no editor, com Manter, Desfazer e Ajustar o pedido](../telas/linha.webp)
+
 ## Editar no lugar
 
 Selecione o código, aperte `Ctrl+I` (`Cmd+I` no Mac) e escreva o pedido. O trecho novo aparece marcado:
