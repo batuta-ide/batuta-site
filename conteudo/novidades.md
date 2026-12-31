@@ -11,7 +11,7 @@ Os agentes saem da conversa e trabalham no editor inteiro.
 - **Cinco agentes novos**: Jarvis, Arquiteto, Depurador, Guardião e Navegador. E `/meta`, para só terminar quando um comando passar.
 - **Paleta da Batuta** (`Ctrl+Alt+P`): todas as ações num lugar só, e o que não existe vira pedido.
 - **Cara nova**: temas Batuta Escuro e Batuta Claro, tela vazia com projetos e conversas recentes, e o ícone com a cor certa no macOS 26.
-- **Consertos**: os menus do painel fecham no segundo clique e não cobrem mais a tela; servidores MCP demorados não caem na primeira abertura.
+- **Consertos**: os menus do painel fecham no segundo clique e não cobrem mais a tela; servidores MCP demorados não caem na primeira abertura; uma automação aceita não perde mais a autorização.
 - **Segurança**: aviso de ordem escondida em textos lidos, chaves fora das conversas e agente que não anda em círculos.
 
 Base: Code - OSS 1.143.1. O macOS e o Windows avisam na primeira abertura, porque ainda não há certificado pago: veja [como instalar](https://github.com/estevam5s/batuta/blob/main/docs/guia/01-instalar.md).
