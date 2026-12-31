@@ -69,6 +69,33 @@ Tudo é JSON. Abra com **Preferências: Abrir as Configurações do Usuário (JS
 | `batuta.skills.deOutrosEditores` | true | Usa também as skills, os comandos e os agentes das pastas `.claude`, `.cursor`, `.agents` e `.codex`. |
 | `batuta.ganchos` | vazio | Comandos que rodam sozinhos. Exemplo: `{ "depoisDeEditar": "npx prettier --write {arquivo}", "aoTerminar": "npm test" }` |
 
+## Terminal, navegador e computador
+
+| Configuração | Padrão | O que faz |
+|---|---|---|
+| `batuta.terminal.usar` | true | Os agentes rodam comandos no terminal integrado, à sua vista. Desligado, rodam escondidos e só a saída aparece na conversa. |
+| `batuta.terminal.mostrar` | true | Mostra o terminal quando um agente começa a usar. |
+| `batuta.terminal.oferecer` | true | Quando um comando seu falha, oferece a explicação na barra de baixo. |
+| `batuta.navegador.ligado` | true | Dá aos agentes um navegador de verdade, separado do seu. Cada site novo pede aprovação. |
+| `batuta.navegador.mostrar` | true | Mostra a janela do navegador do agente. Desligado, ele trabalha escondido. |
+| `batuta.navegador.programa` | vazio | Caminho do Chrome, Edge, Brave ou Chromium. Vazio procura sozinho. |
+| `batuta.computador.ligado` | false | Deixa os agentes abrirem programas, verem a tela, digitarem e clicarem fora do editor. **Toda** ação pede aprovação. |
+
+## Jarvis e voz
+
+| Configuração | Padrão | O que faz |
+|---|---|---|
+| `batuta.jarvis.motor` | "auto" | Quem transforma a sua fala em texto. Valores: `auto`, `local`, `groq`, `openai`, `mistral`, `openjarvis`. |
+| `batuta.jarvis.falar` | "curto" | Se o Jarvis lê a resposta em voz alta. Valores: `nao`, `curto`, `tudo`. |
+| `batuta.jarvis.palavra` | false | Na conversa por voz, só atende quando você diz o nome dele. O microfone fica aberto até você encerrar. |
+| `batuta.jarvis.nome` | "Jarvis" | O nome que ele atende. |
+| `batuta.jarvis.voz` | vazio | Nome da voz do sistema, por exemplo `Luciana`. Vazio escolhe a do idioma. |
+| `batuta.jarvis.ritmo` | 1.05 | Velocidade da fala. |
+| `batuta.jarvis.idioma` | vazio | Idioma da fala, por exemplo `pt-BR`. Vazio usa o do editor. |
+| `batuta.jarvis.silencio` | 1.4 | Segundos de silêncio que encerram a gravação. |
+| `batuta.jarvis.acompanhar` | false | O Jarvis olha os trechos que você acabou de mudar e aponta defeitos em Problemas. Usa o modelo e gasta tokens. |
+| `batuta.jarvis.modelo` | vazio | Modelo que acompanha o código. Prefira um rápido e barato. Vazio usa o dos agentes. |
+
 ## Exemplo
 
 ```jsonc

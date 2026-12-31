@@ -87,6 +87,11 @@ Um clique ou uma tecla pula. Para desligar, mude `batuta.animacaoDeAbertura` par
 | Revisor | procura defeitos e diz como provar cada um | não |
 | Testador | escreve e roda testes | sim |
 | Documentador | escreve documentação a partir do código | sim |
+| Jarvis | acompanha enquanto você programa e conversa por voz | sim |
+| Arquiteto | desenha a solução antes do código | não |
+| Depurador | reproduz o defeito, acha a causa e conserta | sim |
+| Guardião | procura falhas de segurança e chaves expostas | não |
+| Navegador | usa sites e testa o seu no navegador | não |
 
 Quando o Regente divide o trabalho, os outros rodam ao mesmo tempo (até 4, em `batuta.agentes.simultaneos`). Cada um começa do zero, só com a tarefa que recebeu. Dois agentes nunca gravam o mesmo arquivo ao mesmo tempo, e nenhum grava por cima de uma mudança que não leu.
 
@@ -149,6 +154,14 @@ Comando **Batuta: Comparar modelos na mesma tarefa**. Cada modelo trabalha numa 
 
 Comando **Batuta: Trabalhar numa cópia separada do projeto**. A conversa passa a mexer numa cópia do Git, e a sua pasta fica como está até você mandar trazer. Precisa de um projeto com Git.
 
+## Só terminar quando estiver certo
+
+`/meta npm test` faz o agente continuar até o comando passar, por no máximo doze voltas. Tire a meta pelo aviso acima da caixa de texto.
+
+## Paleta
+
+`Ctrl+Alt+P` (`Ctrl+Cmd+P` no Mac) junta todas as ações, as conversas, os agentes e as automações. Se nada casar com o que você escreveu, o texto vira um pedido ao agente.
+
 ---
 
 # O que o agente pode fazer sozinho
@@ -167,6 +180,8 @@ Mesmo no modo `tudo`:
 
 - comandos que apagam pastas, pedem administrador, forçam envio no Git, baixam e executam programas ou publicam algo;
 - ler arquivos que costumam guardar senhas, como `.env` e chaves privadas, porque o conteúdo iria para o provedor da IA;
+- abrir programas, ver a tela, digitar ou clicar fora do editor, que além disso vem desligado;
+- clicar num botão de site que compra, envia, publica ou apaga;
 - mudar `.git`, `.vscode`, `.batuta`, `.github/workflows` e outros arquivos que decidem o que o editor e o Git executam.
 
 ## O projeto não dá permissão a si mesmo
@@ -180,11 +195,16 @@ Em pasta não confiável, os agentes não rodam comandos, não ligam MCP e não 
 - Comando liberado roda com os seus poderes no computador. Não existe uma caixa isolada: leia antes de permitir.
 - A lista de comandos perigosos pega os casos comuns, não todos.
 - Um texto dentro de um arquivo ou página pode tentar enganar o modelo. Os agentes são instruídos a não obedecer, mas isso não é garantia.
+- A Batuta avisa quando um texto lido parece uma ordem escondida e tira os caracteres invisíveis, e para um agente que repete a mesma ação. São ajudas, não garantias.
 - **Desfazer** cobre os arquivos que o agente mudou pelas ferramentas, não o que um comando fez.
+
+## Automações
+
+Uma automação do projeto só roda depois que você lê os passos e liga. Se o arquivo mudar, ela desliga até você ligar de novo. Uma que dispara mais de 30 vezes em uma hora é desligada.
 
 ## Para onde vai o seu código
 
-Do seu computador direto para o provedor que você escolheu. A Batuta não tem conta, não tem servidor no meio e não coleta uso. Com um modelo baixado, ou com Ollama ou LM Studio, a conversa não sai do computador. As chaves ficam no cofre do sistema.
+Do seu computador direto para o provedor que você escolheu. A Batuta não tem conta, não tem servidor no meio e não coleta uso. Com um modelo baixado, ou com Ollama ou LM Studio, a conversa não sai do computador. As chaves ficam no cofre do sistema. A sua voz vai para quem você escolheu para transcrever; com o Whisper, não sai do computador.
 
 ## Contas de IA conectadas
 
@@ -218,6 +238,14 @@ No painel de Controle do Código-Fonte, o botão de brilho escreve a mensagem a 
 
 ## Terminal
 
+Os comandos dos agentes rodam no terminal integrado, no terminal **Agente da Batuta**, e os que você roda eles conseguem ler: peça "olhe o erro do terminal" ou cite `@terminal`. Chaves conhecidas saem da saída antes de ir para o modelo.
+
+- Quando um comando seu falha, a barra de baixo oferece **Comando falhou: explicar**.
+- `Ctrl+I` (`Cmd+I`) dentro do terminal escreve um comando a partir do seu pedido em português. Quem aperta Enter é você.
+- Na lista de terminais novos, **Conversa com a Batuta** abre os agentes sem sair do terminal.
+
+Isso depende da integração com o shell, que o editor liga sozinho no zsh, bash, fish e PowerShell. Sem ela, os comandos rodam escondidos e a saída aparece na conversa. Desligue em `batuta.terminal.usar`.
+
 Selecione a saída no terminal, clique com o botão direito e escolha **Pôr na conversa dos agentes**.
 
 ---
@@ -241,13 +269,20 @@ Boas regras são curtas e dizem o que o código não mostra: como rodar os teste
 
 ---
 
-# Servidores MCP
+# Integrações e servidores MCP
 
-O MCP dá ferramentas novas aos agentes: banco de dados, navegador, chamados e o que mais existir.
+O MCP dá ferramentas novas aos agentes: banco de dados, tarefas, desenho, hospedagem e o que mais existir.
 
-A Central, aba **MCP**, tem dez indicados (navegador, documentação de bibliotecas, GitHub, Linear, Notion, Sentry, Supabase e outros) e procura no registro oficial. Os que têm login abrem a página no navegador.
+A Central, aba **Integrações**, tem 92 prontas, separadas por assunto, e procura no registro oficial, com milhares. Ao adicionar, a Batuta pede só o que falta e diz onde achar. Quando a integração usa a sua conta, o botão **Entrar** abre a página no navegador.
 
-Para escrever à mão, comando **Batuta: Servidores MCP**, depois **Editar**. O arquivo é `.batuta/mcp.json`:
+- **Adicionar a minha**: um endereço `https` ou um comando, com as chaves indo para o cofre do sistema.
+- **Trazer de outro editor**: lê os servidores do Cursor, do VS Code, do Windsurf e do Claude deste computador.
+- A chave ao lado de cada uma desliga sem apagar.
+- Os comandos prontos de um servidor aparecem ao digitar `/servidor:`.
+
+As que rodam no computador precisam do Node (`npx`) ou do uv (`uvx`), e a primeira abertura pode levar uns minutos, porque baixa o programa.
+
+Para escrever à mão, comando **Batuta: Servidores MCP do projeto**. O arquivo é `.batuta/mcp.json`:
 
 ```jsonc
 {
@@ -384,6 +419,33 @@ Tudo é JSON. Abra com **Preferências: Abrir as Configurações do Usuário (JS
 | `batuta.skills.deOutrosEditores` | true | Usa também as skills, os comandos e os agentes das pastas `.claude`, `.cursor`, `.agents` e `.codex`. |
 | `batuta.ganchos` | vazio | Comandos que rodam sozinhos. Exemplo: `{ "depoisDeEditar": "npx prettier --write {arquivo}", "aoTerminar": "npm test" }` |
 
+## Terminal, navegador e computador
+
+| Configuração | Padrão | O que faz |
+|---|---|---|
+| `batuta.terminal.usar` | true | Os agentes rodam comandos no terminal integrado, à sua vista. Desligado, rodam escondidos e só a saída aparece na conversa. |
+| `batuta.terminal.mostrar` | true | Mostra o terminal quando um agente começa a usar. |
+| `batuta.terminal.oferecer` | true | Quando um comando seu falha, oferece a explicação na barra de baixo. |
+| `batuta.navegador.ligado` | true | Dá aos agentes um navegador de verdade, separado do seu. Cada site novo pede aprovação. |
+| `batuta.navegador.mostrar` | true | Mostra a janela do navegador do agente. Desligado, ele trabalha escondido. |
+| `batuta.navegador.programa` | vazio | Caminho do Chrome, Edge, Brave ou Chromium. Vazio procura sozinho. |
+| `batuta.computador.ligado` | false | Deixa os agentes abrirem programas, verem a tela, digitarem e clicarem fora do editor. **Toda** ação pede aprovação. |
+
+## Jarvis e voz
+
+| Configuração | Padrão | O que faz |
+|---|---|---|
+| `batuta.jarvis.motor` | "auto" | Quem transforma a sua fala em texto. Valores: `auto`, `local`, `groq`, `openai`, `mistral`, `openjarvis`. |
+| `batuta.jarvis.falar` | "curto" | Se o Jarvis lê a resposta em voz alta. Valores: `nao`, `curto`, `tudo`. |
+| `batuta.jarvis.palavra` | false | Na conversa por voz, só atende quando você diz o nome dele. O microfone fica aberto até você encerrar. |
+| `batuta.jarvis.nome` | "Jarvis" | O nome que ele atende. |
+| `batuta.jarvis.voz` | vazio | Nome da voz do sistema, por exemplo `Luciana`. Vazio escolhe a do idioma. |
+| `batuta.jarvis.ritmo` | 1.05 | Velocidade da fala. |
+| `batuta.jarvis.idioma` | vazio | Idioma da fala, por exemplo `pt-BR`. Vazio usa o do editor. |
+| `batuta.jarvis.silencio` | 1.4 | Segundos de silêncio que encerram a gravação. |
+| `batuta.jarvis.acompanhar` | false | O Jarvis olha os trechos que você acabou de mudar e aponta defeitos em Problemas. Usa o modelo e gasta tokens. |
+| `batuta.jarvis.modelo` | vazio | Modelo que acompanha o código. Prefira um rápido e barato. Vazio usa o dos agentes. |
+
 ## Exemplo
 
 ```jsonc
@@ -414,6 +476,10 @@ Os atalhos do VS Code são os mesmos. Estes são os da Batuta:
 | `Ctrl+Alt+M` | `Ctrl+Cmd+M` | Agentes em tela cheia |
 | `Ctrl+Alt+B` | `Ctrl+Cmd+B` | Central: contas, modelos, skills, MCP e GitHub |
 | `Ctrl+L` | `Cmd+L` | Nova conversa, com o painel em foco |
+| `Ctrl+Alt+P` | `Ctrl+Cmd+P` | Abrir a paleta |
+| `Ctrl+Alt+J` | `Ctrl+Cmd+J` | Falar com o Jarvis |
+| `Ctrl+Alt+V` | `Ctrl+Cmd+V` | Ditar um pedido |
+| `Ctrl+I` | `Cmd+I` | Pedir um comando em português |
 
 ## Comandos
 
@@ -437,7 +503,6 @@ Abra a paleta com `Ctrl+Shift+P` (`Cmd+Shift+P`) e escreva `Batuta`.
 - Contas e chaves
 - Agentes do projeto (.batuta/agentes.json)
 - Regras do projeto (.batuta/regras.md)
-- Servidores MCP
 - Configurações dos agentes
 - Ver o registro
 - Central: contas, modelos, skills, MCP e GitHub
@@ -459,6 +524,20 @@ Abra a paleta com `Ctrl+Shift+P` (`Cmd+Shift+P`) e escreva `Batuta`.
 - Rodar este arquivo Aft
 - Pedir código em Aft aos agentes
 - Primeiros passos
+- Abrir a paleta
+- Explicar o último comando que falhou
+- Pedir um comando em português
+- Conversar pelo terminal
+- Abrir o navegador do agente
+- Automações
+- Editar as automações do projeto
+- Integrações
+- Falar com o Jarvis
+- Ditar um pedido
+- Configurar o Jarvis e a voz
+- Ligar ou desligar o Jarvis acompanhando o código
+- Servidores MCP do projeto (.batuta/mcp.json)
+- Servidores MCP
 
 ---
 
@@ -597,3 +676,95 @@ A [Aft](https://aft-lang.com.br) é uma linguagem de programação do mesmo auto
 - Os agentes consultam o guia da linguagem antes de escrever, e conferem o código com `aft check` no fim.
 
 Se você já tem uma Aft mais nova, é ela que vale.
+
+---
+
+# Jarvis e voz
+
+O Jarvis é o agente que conversa com você enquanto programa. Ele vê o que você acabou de mudar, o terminal e os erros do editor, e age com as mesmas regras de licença dos outros.
+
+## Falar
+
+- **Conversar**: `Ctrl+Alt+J` (`Ctrl+Cmd+J` no Mac) ou o botão de onda na caixa de texto. Fale; quando você para, ele responde e volta a ouvir. O mesmo botão encerra.
+- **Ditar**: `Ctrl+Alt+V` (`Ctrl+Cmd+V`) ou o microfone. A fala vira texto na caixa, e você envia.
+
+O microfone só abre quando você pede. O som fica na memória e é descartado depois de transcrito.
+
+## Quem transforma a fala em texto
+
+Escolha na Central, aba **Jarvis e voz**:
+
+| Opção | Para onde vai a sua voz |
+|---|---|
+| Whisper neste computador | não sai daqui. Instale com `brew install whisper-cpp` e baixe o modelo de 190 MB pela Central |
+| Groq, OpenAI ou Mistral | para o provedor, com a chave que você já guardou |
+| OpenJarvis | para o seu servidor local, em `localhost:8000` |
+
+A resposta em voz alta usa as vozes do próprio sistema.
+
+## Acompanhar o código
+
+Ligado, ele olha os trechos que você mudou quando você para de digitar, no máximo a cada dois minutos, e aponta defeitos em **Problemas**. Vem desligado, porque gasta tokens. Arquivos de senha nunca vão.
+
+## OpenJarvis
+
+O [OpenJarvis](https://github.com/open-jarvis/OpenJarvis) é um projeto aberto de assistente pessoal, separado da Batuta. Se você o usa, ligue com `jarvis serve`: ele aparece como provedor de modelos em Contas e como transcritor.
+
+---
+
+# Automações
+
+Trabalho que roda sozinho enquanto o projeto está aberto. Crie pela Central, aba **Automações**, a partir de um modelo ou descrevendo em português: "todo dia às 18h, rode os testes e me avise no Telegram se falhar".
+
+Elas ficam em `.batuta/automacoes.json`, com ajuda enquanto você digita:
+
+```jsonc
+{
+	"automacoes": [
+		{
+			"nome": "Testes ao salvar",
+			"quando": { "tipo": "salvar", "arquivos": "src/**/*.ts" },
+			"passos": [
+				{ "comando": "npm test" },
+				{ "pedir": "Os testes falharam. Ache a causa e conserte.\n{{saida}}", "se": "falhou" },
+				{ "avisar": "Terminei: {{resposta}}", "canal": "telegram", "se": "sempre" }
+			],
+			"copia": true
+		}
+	]
+}
+```
+
+| Quando (`tipo`) | Campo |
+|---|---|
+| `horario` | `hora`: `"seg a sex 09:00"`. Com `seAtrasar`, roda ao abrir se perdeu a hora |
+| `intervalo` | `cada`: `"30 min"` |
+| `salvar`, `criar` | `arquivos`: `"**/*.py"` |
+| `commit`, `ramo`, `falha`, `problemas`, `abrir`, `manual` | nenhum |
+
+Os passos são `comando`, `pedir`, `avisar`, `abrir`, `navegar`, `chamar` (um POST num endereço) e `esperar`. Cada um pode ter `se`: `passou` (o padrão), `falhou` ou `sempre`. Com `copia`, o agente trabalha numa cópia separada do projeto.
+
+Textos aceitam `{{saida}}`, `{{resposta}}`, `{{arquivo}}`, `{{comando}}`, `{{codigo}}`, `{{data}}` e `{{hora}}`. Dentro de um comando, o valor entra como um argumento só. Por isso ele não pode ficar dentro de `sh -c`, `eval`, `$( )` nem `<<`.
+
+Para avisar no Telegram, Discord, Slack ou num endereço seu, configure o canal na mesma aba. O token fica no cofre.
+
+Com o editor fechado, nada roda.
+
+---
+
+# Navegador e computador
+
+## Navegador
+
+Os agentes abrem páginas, clicam, escrevem, rolam, fotografam e leem o console, num Chrome, Edge, Brave ou Chromium que você já tem. É uma janela separada da sua, sem as suas contas.
+
+- Cada site novo pede licença. `localhost` não pede.
+- Campos de senha e de cartão são só seus: o agente não escreve neles nem recebe o valor quando lê a página. Uma foto mostra o que estiver visível, então não deixe um cartão na tela.
+- Botão que compra, envia, publica ou apaga sempre pede licença.
+- Para o agente trabalhar num site com login, abra **Batuta: Abrir o navegador do agente**, entre você mesmo e peça. **Apagar os dados** na Central sai de tudo.
+
+Peça, por exemplo: "ligue o servidor, abra no navegador e confira a tela em 1440 e 375 pixels".
+
+## Computador
+
+Vem desligado. Em **O que podem fazer**, na Central, você deixa os agentes abrirem programas, verem a tela, digitarem e clicarem fora do editor. Cada ação pede licença, sempre. No Mac, o sistema também pede Acessibilidade e Gravação de Tela.

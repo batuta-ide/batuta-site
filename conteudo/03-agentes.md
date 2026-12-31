@@ -8,6 +8,11 @@
 | Revisor | procura defeitos e diz como provar cada um | não |
 | Testador | escreve e roda testes | sim |
 | Documentador | escreve documentação a partir do código | sim |
+| Jarvis | acompanha enquanto você programa e conversa por voz | sim |
+| Arquiteto | desenha a solução antes do código | não |
+| Depurador | reproduz o defeito, acha a causa e conserta | sim |
+| Guardião | procura falhas de segurança e chaves expostas | não |
+| Navegador | usa sites e testa o seu no navegador | não |
 
 Quando o Regente divide o trabalho, os outros rodam ao mesmo tempo (até 4, em `batuta.agentes.simultaneos`). Cada um começa do zero, só com a tarefa que recebeu. Dois agentes nunca gravam o mesmo arquivo ao mesmo tempo, e nenhum grava por cima de uma mudança que não leu.
 
@@ -69,3 +74,11 @@ Comando **Batuta: Comparar modelos na mesma tarefa**. Cada modelo trabalha numa 
 ## Cópia separada
 
 Comando **Batuta: Trabalhar numa cópia separada do projeto**. A conversa passa a mexer numa cópia do Git, e a sua pasta fica como está até você mandar trazer. Precisa de um projeto com Git.
+
+## Só terminar quando estiver certo
+
+`/meta npm test` faz o agente continuar até o comando passar, por no máximo doze voltas. Tire a meta pelo aviso acima da caixa de texto.
+
+## Paleta
+
+`Ctrl+Alt+P` (`Ctrl+Cmd+P` no Mac) junta todas as ações, as conversas, os agentes e as automações. Se nada casar com o que você escreveu, o texto vira um pedido ao agente.

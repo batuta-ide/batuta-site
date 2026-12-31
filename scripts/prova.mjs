@@ -12,7 +12,7 @@ for (const [w, h, n] of [[1440, 900, 'pc'], [375, 812, 'cel']]) {
 		await p.goto(B + r); await p.waitForTimeout(r === '/' ? 1800 : 150);
 		const x = await p.evaluate(() => ({ l: document.documentElement.scrollWidth - innerWidth, a: [...document.querySelectorAll('a[href^="/"]')].map(a => a.getAttribute('href')), h: document.querySelectorAll('h1').length, i: [...document.images].filter(i => i.complete && !i.naturalWidth).map(i => i.src) }));
 		if (x.l > 0) { ruim.push(`${n} ${r} passa ${x.l}px da largura`); } if (x.h !== 1) { ruim.push(`${r} tem ${x.h} h1`); } x.i.forEach(i => ruim.push(`${r} imagem ${i}`)); x.a.forEach(a => links.add(a));
-		if (r === '/') { const alt = await p.evaluate(() => document.body.scrollHeight); let k = 0; for (let y = 0; y < alt; y += h - 80) { await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); await p.waitForTimeout(1100); await p.screenshot({ path: `${F}/${n}-${String(k++).padStart(2, '0')}.png` }); } }
+		if (r === '/') { const alt = await p.evaluate(() => document.body.scrollHeight); let k = 0; for (let y = 0; y < alt; y += h - 80) { await p.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y); await p.waitForTimeout(650); await p.screenshot({ path: `${F}/${n}-${String(k++).padStart(2, '0')}.png` }); } }
 		else if (/^\/(baixar|agentes|docs|docs\/seguranca|docs\/configuracoes|legal\/privacidade|nao-existe)\/$/.test(r)) { await p.waitForTimeout(500); await p.screenshot({ path: `${F}/${n}${r.replace(/\//g, '-')}.png` }); }
 	}
 }

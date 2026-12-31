@@ -13,6 +13,10 @@ Os atalhos do VS Code são os mesmos. Estes são os da Batuta:
 | `Ctrl+Alt+M` | `Ctrl+Cmd+M` | Agentes em tela cheia |
 | `Ctrl+Alt+B` | `Ctrl+Cmd+B` | Central: contas, modelos, skills, MCP e GitHub |
 | `Ctrl+L` | `Cmd+L` | Nova conversa, com o painel em foco |
+| `Ctrl+Alt+P` | `Ctrl+Cmd+P` | Abrir a paleta |
+| `Ctrl+Alt+J` | `Ctrl+Cmd+J` | Falar com o Jarvis |
+| `Ctrl+Alt+V` | `Ctrl+Cmd+V` | Ditar um pedido |
+| `Ctrl+I` | `Cmd+I` | Pedir um comando em português |
 
 ## Comandos
 
@@ -36,7 +40,6 @@ Abra a paleta com `Ctrl+Shift+P` (`Cmd+Shift+P`) e escreva `Batuta`.
 - Contas e chaves
 - Agentes do projeto (.batuta/agentes.json)
 - Regras do projeto (.batuta/regras.md)
-- Servidores MCP
 - Configurações dos agentes
 - Ver o registro
 - Central: contas, modelos, skills, MCP e GitHub
@@ -58,3 +61,17 @@ Abra a paleta com `Ctrl+Shift+P` (`Cmd+Shift+P`) e escreva `Batuta`.
 - Rodar este arquivo Aft
 - Pedir código em Aft aos agentes
 - Primeiros passos
+- Abrir a paleta
+- Explicar o último comando que falhou
+- Pedir um comando em português
+- Conversar pelo terminal
+- Abrir o navegador do agente
+- Automações
+- Editar as automações do projeto
+- Integrações
+- Falar com o Jarvis
+- Ditar um pedido
+- Configurar o Jarvis e a voz
+- Ligar ou desligar o Jarvis acompanhando o código
+- Servidores MCP do projeto (.batuta/mcp.json)
+- Servidores MCP
