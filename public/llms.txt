@@ -7,22 +7,22 @@ Fatos: onze agentes prontos (Regente, Explorador, Construtor, Revisor, Testador,
 ## Documentação
 
 - [Instalar](https://batuta.77-216-203-35.sslip.io/docs/instalar/): Baixe em batuta.77-216-203-35.sslip.io/baixar ou nas versões do GitHub. Cada arquivo tem o SHA-256 ao lado.
-- [Primeiros passos](https://batuta.77-216-203-35.sslip.io/docs/comecar/): 1. Abra uma pasta. Os agentes só enxergam a pasta aberta. A tela inicial já traz os atalhos.
-- [Agentes](https://batuta.77-216-203-35.sslip.io/docs/agentes/): Quando o Regente divide o trabalho, os outros rodam ao mesmo tempo (até 4, em batuta.agentes.simultaneos). Cada um começa do zero, só com a tarefa que recebeu. Dois agentes nunca g
+- [Primeiros passos](https://batuta.77-216-203-35.sslip.io/docs/comecar/): !A conversa nova, com sugestões do que pedir
+- [Agentes](https://batuta.77-216-203-35.sslip.io/docs/agentes/): !Três agentes lendo o projeto ao mesmo tempo
 - [O que o agente pode fazer sozinho](https://batuta.77-216-203-35.sslip.io/docs/seguranca/): A configuração batuta.aprovacao.modo tem três valores:
-- [IA dentro do editor](https://batuta.77-216-203-35.sslip.io/docs/editor/): Selecione o código, aperte Ctrl+I (Cmd+I no Mac) e escreva o pedido. O trecho novo aparece marcado:
+- [IA dentro do editor](https://batuta.77-216-203-35.sslip.io/docs/editor/): !Trecho novo marcado no editor, com Manter, Desfazer e Ajustar o pedido
 - [Regras do projeto](https://batuta.77-216-203-35.sslip.io/docs/regras/): Um texto que os agentes leem em toda conversa. Comando Batuta: Regras do projeto, que cria .batuta/regras.md.
-- [Integrações e servidores MCP](https://batuta.77-216-203-35.sslip.io/docs/mcp/): O MCP dá ferramentas novas aos agentes: banco de dados, tarefas, desenho, hospedagem e o que mais existir.
-- [Contas e provedores de IA](https://batuta.77-216-203-35.sslip.io/docs/provedores/): Há três caminhos. Todos ficam na Central, aba Contas.
+- [Integrações e servidores MCP](https://batuta.77-216-203-35.sslip.io/docs/mcp/): !A aba Integrações da Central
+- [Contas e provedores de IA](https://batuta.77-216-203-35.sslip.io/docs/provedores/): !A aba Contas da Central
 - [Configurações](https://batuta.77-216-203-35.sslip.io/docs/configuracoes/): Tudo é JSON. Abra com Preferências: Abrir as Configurações do Usuário (JSON) ou pela tela de configurações, procurando por batuta. As configurações do VS Code continuam valendo.
-- [Atalhos e comandos](https://batuta.77-216-203-35.sslip.io/docs/atalhos/): Os atalhos do VS Code são os mesmos. Estes são os da Batuta:
+- [Atalhos e comandos](https://batuta.77-216-203-35.sslip.io/docs/atalhos/): !A paleta da Batuta
 - [Como a Batuta é feita](https://batuta.77-216-203-35.sslip.io/docs/desenvolver/): A base é o Code - OSS, o código aberto do VS Code (licença MIT), montado com os scripts do VSCodium (MIT), sem telemetria. Por cima vão a marca, os agentes, o português e a linguag
-- [Modelos no seu computador](https://batuta.77-216-203-35.sslip.io/docs/modelos-locais/): Central, aba Modelos. Dá para procurar entre os modelos abertos do Hugging Face no formato GGUF, que são milhares.
-- [Skills e comandos](https://batuta.77-216-203-35.sslip.io/docs/skills/): Uma skill é uma pasta com um arquivo SKILL.md: instruções que o agente abre só quando a tarefa pede.
+- [Modelos no seu computador](https://batuta.77-216-203-35.sslip.io/docs/modelos-locais/): !Procura de modelos para baixar
+- [Skills e comandos](https://batuta.77-216-203-35.sslip.io/docs/skills/): !As skills que já vêm, ligadas
 - [GitHub](https://batuta.77-216-203-35.sslip.io/docs/github/): Central, aba GitHub, botão Conectar. A Batuta mostra um código, a página do GitHub abre e você autoriza. A sua foto aparece na barra lateral.
 - [Aft](https://batuta.77-216-203-35.sslip.io/docs/aft/): A Aft é uma linguagem de programação do mesmo autor da Batuta, com mensagens e documentação em português. A versão 2.5.0 vem dentro do instalador do macOS com chip Apple, do Window
-- [Jarvis e voz](https://batuta.77-216-203-35.sslip.io/docs/jarvis/): O Jarvis é o agente que conversa com você enquanto programa. Ele vê o que você acabou de mudar, o terminal e os erros do editor, e age com as mesmas regras de licença dos outros.
-- [Automações](https://batuta.77-216-203-35.sslip.io/docs/automacoes/): Trabalho que roda sozinho enquanto o projeto está aberto. Crie pela Central, aba Automações, a partir de um modelo ou descrevendo em português: "todo dia às 18h, rode os testes e m
+- [Jarvis e voz](https://batuta.77-216-203-35.sslip.io/docs/jarvis/): !A aba Jarvis e voz da Central
+- [Automações](https://batuta.77-216-203-35.sslip.io/docs/automacoes/): !Modelos de automação prontos
 - [Navegador e computador](https://batuta.77-216-203-35.sslip.io/docs/navegador/): Os agentes abrem páginas, clicam, escrevem, rolam, fotografam e leem o console, num Chrome, Edge, Brave ou Chromium que você já tem. É uma janela separada da sua, sem as suas conta
 
 ## Mais

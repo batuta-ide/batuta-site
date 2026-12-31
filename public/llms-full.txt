@@ -44,6 +44,8 @@ As extensões vêm do [Open VSX](https://open-vsx.org). Os arquivos `settings.js
 
 # Primeiros passos
 
+![A conversa nova, com sugestões do que pedir](../telas/vazio.webp)
+
 1. **Abra uma pasta.** Os agentes só enxergam a pasta aberta. A tela inicial já traz os atalhos.
 2. **Escolha de onde vem a IA.** Botão **Conectar uma IA**: entre com a conta que você já tem, cole uma chave ou baixe um modelo para o seu computador. Veja [contas e provedores](08-provedores.md) e [modelos no computador](12-modelos-locais.md).
 3. **Escreva o que quer** no painel Agentes, à direita. Exemplo: `Conserte o teste que falha em @src/preco.js`.
@@ -78,6 +80,8 @@ Um clique ou uma tecla pula. Para desligar, mude `batuta.animacaoDeAbertura` par
 ---
 
 # Agentes
+
+![Três agentes lendo o projeto ao mesmo tempo](../telas/equipe.webp)
 
 | Agente | O que faz | Muda arquivos |
 |---|---|---|
@@ -214,6 +218,8 @@ Ao entrar com uma conta, quem trabalha é o programa oficial da empresa. Ele tem
 
 # IA dentro do editor
 
+![Trecho novo marcado no editor, com Manter, Desfazer e Ajustar o pedido](../telas/linha.webp)
+
 ## Editar no lugar
 
 Selecione o código, aperte `Ctrl+I` (`Cmd+I` no Mac) e escreva o pedido. O trecho novo aparece marcado:
@@ -271,6 +277,8 @@ Boas regras são curtas e dizem o que o código não mostra: como rodar os teste
 
 # Integrações e servidores MCP
 
+![A aba Integrações da Central](../telas/integracoes.webp)
+
 O MCP dá ferramentas novas aos agentes: banco de dados, tarefas, desenho, hospedagem e o que mais existir.
 
 A Central, aba **Integrações**, tem 92 prontas, separadas por assunto, e procura no registro oficial, com milhares. Ao adicionar, a Batuta pede só o que falta e diz onde achar. Quando a integração usa a sua conta, o botão **Entrar** abre a página no navegador.
@@ -302,6 +310,8 @@ Não escreva senhas em `.batuta/mcp.json`: ele costuma ir para o Git. Nas suas c
 ---
 
 # Contas e provedores de IA
+
+![A aba Contas da Central](../telas/contas.webp)
 
 Há três caminhos. Todos ficam na Central, aba **Contas**.
 
@@ -463,6 +473,8 @@ Tudo é JSON. Abra com **Preferências: Abrir as Configurações do Usuário (JS
 
 # Atalhos e comandos
 
+![A paleta da Batuta](../telas/paleta.webp)
+
 Os atalhos do VS Code são os mesmos. Estes são os da Batuta:
 
 | Atalho | No Mac | O que faz |
@@ -588,6 +600,8 @@ gh workflow run montar.yml -f so=tudo -f publicar=true
 
 # Modelos no seu computador
 
+![Procura de modelos para baixar](../telas/modelos.webp)
+
 Central, aba **Modelos**. Dá para procurar entre os modelos abertos do [Hugging Face](https://huggingface.co) no formato GGUF, que são milhares.
 
 1. Procure pelo nome ou escolha um dos sugeridos.
@@ -612,6 +626,8 @@ Cada modelo tem a licença do autor. A página dele, que abre pela Central, diz 
 ---
 
 # Skills e comandos
+
+![As skills que já vêm, ligadas](../telas/skills.webp)
 
 Uma skill é uma pasta com um arquivo `SKILL.md`: instruções que o agente abre só quando a tarefa pede.
 
@@ -681,6 +697,8 @@ Se você já tem uma Aft mais nova, é ela que vale.
 
 # Jarvis e voz
 
+![A aba Jarvis e voz da Central](../telas/jarvis.webp)
+
 O Jarvis é o agente que conversa com você enquanto programa. Ele vê o que você acabou de mudar, o terminal e os erros do editor, e age com as mesmas regras de licença dos outros.
 
 ## Falar
@@ -713,6 +731,8 @@ O [OpenJarvis](https://github.com/open-jarvis/OpenJarvis) é um projeto aberto d
 ---
 
 # Automações
+
+![Modelos de automação prontos](../telas/automacoes.webp)
 
 Trabalho que roda sozinho enquanto o projeto está aberto. Crie pela Central, aba **Automações**, a partir de um modelo ou descrevendo em português: "todo dia às 18h, rode os testes e me avise no Telegram se falhar".
 
