@@ -14,3 +14,7 @@ Peça, por exemplo: "ligue o servidor, abra no navegador e confira a tela em 144
 ## Computador
 
 Vem desligado. Em **O que podem fazer**, na Central, você deixa os agentes abrirem programas, verem a tela, digitarem e clicarem fora do editor. Cada ação pede licença, sempre. No Mac, o sistema também pede Acessibilidade e Gravação de Tela.
+
+No Linux, instale `xdotool`, `xclip`, `wmctrl` e `scrot`. Digitar e clicar foram testados no X11; no Wayland, o sistema pode barrar.
+
+Quem está na frente recebe o que for digitado: confira a janela antes de permitir.

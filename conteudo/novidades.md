@@ -4,6 +4,7 @@ Os agentes saem da conversa e trabalham no editor inteiro.
 
 - **Terminal**: os agentes rodam no terminal integrado, à sua vista, e leem o que você rodou. Um comando falhou? Um clique explica. `Ctrl+I` no terminal escreve o comando em português.
 - **Navegador**: um Chrome separado para o agente testar o seu site ou usar outros, com licença por site.
+- **Computador**: se você ligar, os agentes abrem programas, veem a tela, digitam e clicam. Cada ação pede o seu sim.
 - **Jarvis com voz**: converse enquanto programa, dite pedidos e deixe que ele aponte defeitos no que você acabou de escrever. A transcrição pode ser toda no seu computador.
 - **Automações**: por horário, ao salvar, depois de um commit ou quando algo falha, com aviso no Telegram, Discord ou Slack.
 - **92 integrações** prontas, por assunto, com login pelo navegador. Traga também as do Cursor, do VS Code e do Claude.
