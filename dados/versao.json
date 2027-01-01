@@ -1,159 +1,159 @@
 {
- "versao": "1.143.18790",
+ "versao": "1.143.18799",
  "data": "2027-01-01",
  "base": "1.143.1",
  "arquivos": [
   {
-   "nome": "Batuta-darwin-arm64-1.143.18790.dmg",
+   "nome": "Batuta-darwin-arm64-1.143.18799.dmg",
    "sistema": "mac",
    "chip": "Apple",
    "tipo": "Imagem de disco (.dmg)",
-   "tamanho": 296584112,
-   "sha": "cb3d1afde537f50674d61986af32c8af24a4a37c6554464d0f4af3609b973ecf"
+   "tamanho": 289820249,
+   "sha": "9360ad494fade0f538ec53bb0b6d467b8a8d42f2e4027cffd69d792b88b99c43"
   },
   {
-   "nome": "Batuta-darwin-x64-1.143.18790.dmg",
+   "nome": "Batuta-darwin-x64-1.143.18799.dmg",
    "sistema": "mac",
    "chip": "Intel",
    "tipo": "Imagem de disco (.dmg)",
-   "tamanho": 267276630,
-   "sha": "a456c08292edf695eaf014d144317bbc9aefa1fe776a6d0b3bb36752b7f27171"
+   "tamanho": 269192873,
+   "sha": "c1379fd2bff5fc71bb419993e2ba9acc0381642eff37e23cb71cd37ab357c4ae"
   },
   {
-   "nome": "Batuta-darwin-arm64-1.143.18790.zip",
+   "nome": "Batuta-darwin-arm64-1.143.18799.zip",
    "sistema": "mac",
    "chip": "Apple",
    "tipo": "Aplicativo (.zip)",
-   "tamanho": 242475942,
-   "sha": "f8cfbc69ded8aefeb2a549eb6def4a11cf5f3db00cc3a794c6c3a2d18d7d795d"
+   "tamanho": 242536376,
+   "sha": "155225e3994a27769cf3ee482a70ae8ca4a8ffd885f71f3a0d8929459ca4962e"
   },
   {
-   "nome": "Batuta-darwin-x64-1.143.18790.zip",
+   "nome": "Batuta-darwin-x64-1.143.18799.zip",
    "sistema": "mac",
    "chip": "Intel",
    "tipo": "Aplicativo (.zip)",
-   "tamanho": 221747585,
-   "sha": "67abd8e174336e604c18aeb0de2dc1d5ad820338957bbbfab66efad144c383e6"
+   "tamanho": 221811943,
+   "sha": "c508d8c5b7f6240f0f155a7023e64b6063d3ee8aecc3b0046431800a115f50d1"
   },
   {
-   "nome": "BatutaUserSetup-arm64-1.143.18790.exe",
+   "nome": "BatutaUserSetup-arm64-1.143.18799.exe",
    "sistema": "windows",
    "chip": "ARM",
    "tipo": "Instalador, só para você",
-   "tamanho": 156299177,
-   "sha": "8ba08bbc7e317b55f46958d72c481c4e38d39f18876c683067e65c8c0c87d329"
+   "tamanho": 156325422,
+   "sha": "f0d6f3360d9d8c6a228f4632f1a0e7ef738ce226474f34dce5ea8634f8f65be0"
   },
   {
-   "nome": "BatutaUserSetup-x64-1.143.18790.exe",
+   "nome": "BatutaUserSetup-x64-1.143.18799.exe",
    "sistema": "windows",
    "chip": "Intel e AMD",
    "tipo": "Instalador, só para você",
-   "tamanho": 193314001,
-   "sha": "e89609e54c32a2fb33a415a3adeb18677c91c209452a05b51781dcbcf48936a7"
+   "tamanho": 193308675,
+   "sha": "c14d4d8523fa56010bdc67bb44152c7ea7907faa5d2b879e052977e4fa7757e5"
   },
   {
-   "nome": "BatutaSetup-arm64-1.143.18790.exe",
+   "nome": "BatutaSetup-arm64-1.143.18799.exe",
    "sistema": "windows",
    "chip": "ARM",
    "tipo": "Instalador, para todos",
-   "tamanho": 156298785,
-   "sha": "c2d92b9c7ac080b99d40b69cf330ac72d97f851f3891f5f44010a34135e35c46"
+   "tamanho": 156325067,
+   "sha": "b2d6dce37549c9247ddba921dd91ba537de7fedad9501baec64903fcb7e46169"
   },
   {
-   "nome": "BatutaSetup-x64-1.143.18790.exe",
+   "nome": "BatutaSetup-x64-1.143.18799.exe",
    "sistema": "windows",
    "chip": "Intel e AMD",
    "tipo": "Instalador, para todos",
-   "tamanho": 193313565,
-   "sha": "4f4a595491e07306662ab5d3cec6c6c38ae8b423b9deb43c0f2eb382fe77b26f"
+   "tamanho": 193308285,
+   "sha": "8aa4f543a539877dd76e824aa680b45076ce0f596f5926d252e1403e3efbed06"
   },
   {
-   "nome": "Batuta-win32-arm64-1.143.18790.zip",
+   "nome": "Batuta-win32-arm64-1.143.18799.zip",
    "sistema": "windows",
    "chip": "ARM",
    "tipo": "Sem instalar (.zip)",
-   "tamanho": 225321322,
-   "sha": "d23cdb4c3ac35e25976b13a28c0ca206be18ad2eadea8b8a173d3dbac45dd328"
+   "tamanho": 225381201,
+   "sha": "74366b3ca8bbfaf1900969f097755aa3b496f958ea676029c64d959102107fec"
   },
   {
-   "nome": "Batuta-win32-x64-1.143.18790.zip",
+   "nome": "Batuta-win32-x64-1.143.18799.zip",
    "sistema": "windows",
    "chip": "Intel e AMD",
    "tipo": "Sem instalar (.zip)",
-   "tamanho": 260430124,
-   "sha": "30340dece06a83b592a5a76f9a6cfc3fb05a0364875752587c2440e88f6be40d"
+   "tamanho": 260489836,
+   "sha": "697d60bed020ad9983df3c700d1a12d551cc0e94eb59cd8aac51aff52b0c2fb0"
   },
   {
-   "nome": "batuta_1.143.18790_arm64.deb",
+   "nome": "batuta_1.143.18799_arm64.deb",
    "sistema": "linux",
    "chip": "ARM",
    "tipo": "Debian e Ubuntu (.deb)",
-   "tamanho": 142989548,
-   "sha": "99aa65beeae0835689c2a3e319471b03f605587870e689449bb36d2982bbfa3f"
+   "tamanho": 143044892,
+   "sha": "5837aa128b998308f472f123e19841a3a47cad4430024586c2b5dfb12053988b"
   },
   {
-   "nome": "batuta_1.143.18790_amd64.deb",
+   "nome": "batuta_1.143.18799_amd64.deb",
    "sistema": "linux",
    "chip": "Intel e AMD",
    "tipo": "Debian e Ubuntu (.deb)",
-   "tamanho": 176134332,
-   "sha": "55fc5591798b289a06c638258afe3f4fb2558e3efa31095533007c9401c2072d"
+   "tamanho": 176157764,
+   "sha": "2b02d3a2f54d02ce709d8815bc7039e4191f56ff42dfc29c346314386deefad2"
   },
   {
-   "nome": "batuta-1.143.18790-el8.aarch64.rpm",
+   "nome": "batuta-1.143.18799-el8.aarch64.rpm",
    "sistema": "linux",
    "chip": "ARM",
    "tipo": "Fedora e openSUSE (.rpm)",
-   "tamanho": 211319976,
-   "sha": "645beae064bcd939bae2beb4b45b427205c43d404b6e0cf5c12dd7b2ea3e4a2d"
+   "tamanho": 211357912,
+   "sha": "d40da9f15bcf26134e2bcd8aace644d719c8e453c186525ba1afb89f44c3433d"
   },
   {
-   "nome": "batuta-1.143.18790-el8.x86_64.rpm",
+   "nome": "batuta-1.143.18799-el8.x86_64.rpm",
    "sistema": "linux",
    "chip": "Intel e AMD",
    "tipo": "Fedora e openSUSE (.rpm)",
-   "tamanho": 238881276,
-   "sha": "61d285bb2954e77f5d7136110fe124ffc72e25edb97b0f2e1489da93b865cffb"
+   "tamanho": 238928151,
+   "sha": "e9e99edac5f7d88bd542f5622b5bc89d755279b15606fb3b3648e6e16b886836"
   },
   {
-   "nome": "Batuta-1.143.18790-anylinux-aarch64.AppImage",
+   "nome": "Batuta-1.143.18799-anylinux-aarch64.AppImage",
    "sistema": "linux",
    "chip": "ARM",
    "tipo": "Qualquer Linux (AppImage)",
-   "tamanho": 186913345,
-   "sha": "a01dc60ad7edb921a30ec4e0abd8e8c5485dcd933b481cfda46c0bf947d949bf"
+   "tamanho": 186901545,
+   "sha": "266bb1b490d3a23be912b1c8e5b5e798660b0fe64104fc174d920af1afdb2af8"
   },
   {
-   "nome": "Batuta-1.143.18790-anylinux-x86_64.AppImage",
+   "nome": "Batuta-1.143.18799-anylinux-x86_64.AppImage",
    "sistema": "linux",
    "chip": "Intel e AMD",
    "tipo": "Qualquer Linux (AppImage)",
-   "tamanho": 217474777,
-   "sha": "0ee520b00881e35526323bf2796b0168879680fd9adba582e8ddc8b4890b35ba"
+   "tamanho": 217484463,
+   "sha": "fa09d3d735f159df6bd081af63bd09207772c7bc27ecd5d5adfe5c6e7957207e"
   },
   {
-   "nome": "Batuta-linux-arm64-1.143.18790.tar.gz",
+   "nome": "Batuta-linux-arm64-1.143.18799.tar.gz",
    "sistema": "linux",
    "chip": "ARM",
    "tipo": "Sem instalar (.tar.gz)",
-   "tamanho": 212131855,
-   "sha": "3ecbade7f5d89aa6abe06eeb264225860f4e381a5a71d7d5ed05cfb3009f9861"
+   "tamanho": 212169263,
+   "sha": "1d315d30f01b0343d6f5fb8ed0b955cee549647915025031c35d4c11f3369e96"
   },
   {
-   "nome": "Batuta-linux-x64-1.143.18790.tar.gz",
+   "nome": "Batuta-linux-x64-1.143.18799.tar.gz",
    "sistema": "linux",
    "chip": "Intel e AMD",
    "tipo": "Sem instalar (.tar.gz)",
-   "tamanho": 239936834,
-   "sha": "f5b20edbc04bfbf92a41c4d260e862c44b2bd637054c98d9aad3640b6d54e761"
+   "tamanho": 239978478,
+   "sha": "cd6b29a51c34054476f6c8fe39440f2b4e7d07d5b76002b86ca48db544588bcc"
   },
   {
-   "nome": "batuta-bin-1.143.18790-1-x86_64.pkg.tar.zst",
+   "nome": "batuta-bin-1.143.18799-1-x86_64.pkg.tar.zst",
    "sistema": "arch",
    "chip": "Intel e AMD",
    "tipo": "Pacote do pacman",
-   "tamanho": 229470607,
-   "sha": "ae9272b01502b1bd9bcadd4c2dc51503741f9fdbcf8ffbbcb286f7275aef10e6"
+   "tamanho": 229448900,
+   "sha": "a431c74dd50e8ab6dacca194c508b5b31b95ace58f4df6eaab4f00e60ded7567"
   }
  ]
 }
