@@ -1,3 +1,14 @@
+# Batuta 1.4
+
+A janela ganhou um desenho próprio, e o Jarvis saiu da lista para o canto de cima.
+
+- **Desenho novo**: barra da esquerda larga, com o item aberto em destaque, explorador com mais respiro, campo central com a pasta, tela vazia com as ações em faixas e fundo de ondas. Vale nos temas Batuta Escuro e Batuta Claro.
+- **Ícones de arquivo da Batuta**: 71 desenhos, com pastas coloridas pelo que guardam. Quem usa outro tema de ícones continua com ele.
+- **Jarvis no canto**: um ícone pequeno, que se mexe ao lado de Agentes e fica dourado quando ele trabalha.
+- **Tela do Jarvis**: um clique abre no meio da janela uma nuvem de pontos que acompanha a sua voz. Dali você fala ou escreve, lê a resposta, permite ou nega uma ação e pede o resumo do projeto, a revisão do que mudou, os testes, o commit ou a explicação da última falha. Ao lado ficam ramo, mudanças, problemas e agentes trabalhando.
+- **Terminal com carregamento**: antes da ttyai aparecer, uma tela mostra o programa, o motor, os modelos baixados e o projeto ficando prontos, com o tempo de cada um. Qualquer tecla pula.
+- **ttyai 1.4**: tela inicial centralizada, lista do `/` para baixo e configuração no primeiro uso.
+
 # Batuta 1.3
 
 O terminal já abre com um agente, e ele usa os modelos que você baixou.

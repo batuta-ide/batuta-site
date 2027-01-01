@@ -1,8 +1,18 @@
 # Jarvis e voz
 
-![A aba Jarvis e voz da Central](../telas/jarvis.webp)
+![A tela do Jarvis no meio da janela](../telas/jarvis.webp)
 
 O Jarvis é o agente que conversa com você enquanto programa. Ele vê o que você acabou de mudar, o terminal e os erros do editor, e age com as mesmas regras de licença dos outros.
+
+## A tela do Jarvis
+
+O ícone que se mexe no canto de cima, ao lado de **Agentes**, abre o Jarvis no meio da janela. A nuvem de pontos fica branca quando ele espera e dourada quando trabalha ou responde, e acompanha o volume da sua voz.
+
+- Escreva no campo de baixo ou use **Falar**.
+- À esquerda ficam os pedidos prontos: como está o projeto, revisar o que mudou, rodar os testes, explicar o arquivo aberto, preparar o commit e explicar a última falha do terminal.
+- À direita, o ramo, as mudanças, os problemas e os agentes trabalhando agora, e os ajustes de voz.
+- Quando uma ação precisa do seu sim, **Permitir** e **Não permitir** aparecem ali mesmo.
+- `Esc` fecha. A voz para, e o que o agente já começou continua no painel.
 
 ## Falar
 

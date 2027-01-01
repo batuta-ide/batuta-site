@@ -4,6 +4,8 @@ Todo terminal novo da Batuta abre a [ttyai](https://ttyai.77-216-203-35.sslip.io
 
 Quando ela fecha, o terminal comum continua na mesma aba. Escreva `ttyai` para voltar.
 
+Enquanto ela fica pronta, uma tela mostra o programa, o motor, os modelos baixados e o projeto, com o tempo de cada um. Qualquer tecla pula. Para desligar, use `batuta.ttyai.carregamento`.
+
 ## Na primeira vez
 
 Se a ttyai ainda não está no computador, o terminal pergunta:
