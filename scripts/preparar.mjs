@@ -15,7 +15,7 @@ fs.writeFileSync('public/llms.txt', `# Batuta
 
 > Editor de código para macOS, Windows e Linux com uma equipe de agentes de IA. Base: Code - OSS (o código aberto do VS Code). Licença MIT, gratuita, em português do Brasil.
 
-Fatos: onze agentes prontos (Regente, Explorador, Construtor, Revisor, Testador, Documentador, Jarvis, Arquiteto, Depurador, Guardião, Navegador); vinte e cinco ferramentas mais as do MCP; 28 origens de IA, três delas locais; 92 integrações MCP prontas; conversa por voz; automações em .batuta/automacoes.json; configurações em JSON; agentes do projeto em .batuta/agentes.json; regras em .batuta/regras.md, AGENTS.md, CLAUDE.md ou .cursorrules. Não há servidor da Batuta entre o computador e o provedor de IA. Não há aplicativo nativo para iOS; há uma versão web sem terminal.
+Fatos: doze agentes prontos (Regente, Explorador, Construtor, Revisor, Testador, Documentador, Jarvis, Arquiteto, Depurador, Guardião, Navegador, Engenheiro); vinte e cinco ferramentas mais as do MCP; 28 origens de IA, três delas locais; 92 integrações MCP prontas; conversa por voz; automações em .batuta/automacoes.json; o terminal abre com a ttyai, o agente por texto; projetos prontos de agente e de servidor MCP em Python, Node e Aft; provas em .batuta/provas.json; configurações em JSON; agentes do projeto em .batuta/agentes.json; regras em .batuta/regras.md, AGENTS.md, CLAUDE.md ou .cursorrules. Não há servidor da Batuta entre o computador e o provedor de IA. Não há aplicativo nativo para iOS; há uma versão web sem terminal.
 
 ## Documentação
 

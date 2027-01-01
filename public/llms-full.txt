@@ -381,6 +381,7 @@ Tudo é JSON. Abra com **Preferências: Abrir as Configurações do Usuário (JS
 | `batuta.aprovacao.comandosBloqueados` | vazio | Comandos que os agentes nunca rodam. Basta o comando conter o texto. |
 | `batuta.aprovacao.sitesPermitidos` | 4 itens | Sites que os agentes abrem sem perguntar. Vale também para os subdomínios. |
 | `batuta.aprovacao.mcpPermitidos` | vazio | Ferramentas MCP que rodam sem perguntar, no formato `servidor/ferramenta`. |
+| `batuta.aft.documentacao` | true | Em projetos com arquivos `.aft`, liga a documentação da linguagem, só para leitura, em `aft-lang.com.br`. |
 
 ## Agentes
 
@@ -440,6 +441,9 @@ Tudo é JSON. Abra com **Preferências: Abrir as Configurações do Usuário (JS
 | `batuta.navegador.mostrar` | true | Mostra a janela do navegador do agente. Desligado, ele trabalha escondido. |
 | `batuta.navegador.programa` | vazio | Caminho do Chrome, Edge, Brave ou Chromium. Vazio procura sozinho. |
 | `batuta.computador.ligado` | false | Deixa os agentes abrirem programas, verem a tela, digitarem e clicarem fora do editor. **Toda** ação pede aprovação. |
+| `batuta.ttyai.abrirNoTerminal` | true | Todo terminal novo já abre com a ttyai, o agente de IA do terminal. Quando ela fecha, o shell continua na mesma aba. |
+| `batuta.ttyai.deixarPronta` | true | Liga o motor da ttyai em segundo plano quando a Batuta abre, para ela aparecer na hora. |
+| `batuta.ttyai.caminho` | vazio | Onde está o programa da ttyai. Vazio usa o que o instalador colocou. |
 
 ## Jarvis e voz
 
@@ -541,6 +545,10 @@ Abra a paleta com `Ctrl+Shift+P` (`Cmd+Shift+P`) e escreva `Batuta`.
 - Pedir um comando em português
 - Conversar pelo terminal
 - Abrir o navegador do agente
+- Novo agente de IA
+- Provas dos agentes (.batuta/provas.json)
+- Rodar as provas dos agentes
+- Ver o rastro da conversa
 - Automações
 - Editar as automações do projeto
 - Integrações
@@ -550,6 +558,11 @@ Abra a paleta com `Ctrl+Shift+P` (`Cmd+Shift+P`) e escreva `Batuta`.
 - Ligar ou desligar o Jarvis acompanhando o código
 - Servidores MCP do projeto (.batuta/mcp.json)
 - Servidores MCP
+- Abrir a ttyai no terminal
+- Abrir um terminal comum
+- Mandar este trecho para a ttyai
+- Levar minhas chaves para a ttyai
+- Abrir o Tino no navegador
 
 ---
 
@@ -610,6 +623,8 @@ Central, aba **Modelos**. Dá para procurar entre os modelos abertos do [Hugging
 4. Escolha o modelo na conversa. A Batuta liga e desliga o motor sozinha.
 
 O motor é o [llama.cpp](https://github.com/ggml-org/llama.cpp), baixado na primeira vez da página oficial do projeto. Ele atende só o seu computador e pede uma senha que muda a cada vez. Nada sai da máquina.
+
+Os modelos baixados também servem à [ttyai do terminal](19-ttyai.md), sem baixar de novo.
 
 ## Qual escolher
 
@@ -684,12 +699,14 @@ No navegador o GitHub não aceita o código: ali é preciso colar um token.
 
 # Aft
 
-A [Aft](https://aft-lang.com.br) é uma linguagem de programação do mesmo autor da Batuta, com mensagens e documentação em português. A versão 2.5.0 vem dentro do instalador do macOS com chip Apple, do Windows de 64 bits e do Linux de 64 bits. Nos outros sistemas, instale pela [página da linguagem](https://aft-lang.com.br/baixar): a Batuta encontra sozinha.
+A [Aft](https://aft-lang.com.br) é uma linguagem de programação do mesmo autor da Batuta, com mensagens e documentação em português. A versão 2.7.0 vem dentro do instalador do macOS com chip Apple, do Windows de 64 bits e do Linux de 64 bits. Nos outros sistemas, instale pela [página da linguagem](https://aft-lang.com.br/baixar): a Batuta encontra sozinha.
 
 - O comando `aft` já funciona no terminal da Batuta.
 - **Batuta: Novo projeto em Aft** começa com um dos modelos prontos.
 - O botão de rodar aparece no alto de cada arquivo `.aft`, com o depurador, os testes e os erros sublinhados.
 - Os agentes consultam o guia da linguagem antes de escrever, e conferem o código com `aft check` no fim.
+- Num projeto em Aft, os agentes também leem a [documentação da linguagem](https://aft-lang.com.br/docs/) pelo servidor MCP dela. É só leitura, e vão para lá a pergunta do agente e o trecho que ele quiser conferir. Para desligar: `batuta.aft.documentacao`.
+- **Batuta: Novo agente de IA** também cria agentes e modelos de linguagem feitos em Aft.
 
 Se você já tem uma Aft mais nova, é ela que vale.
 
@@ -792,3 +809,109 @@ Vem desligado. Em **O que podem fazer**, na Central, você deixa os agentes abri
 No Linux, instale `xdotool`, `xclip`, `wmctrl` e `scrot`. Digitar e clicar foram testados no X11; no Wayland, o sistema pode barrar.
 
 Quem está na frente recebe o que for digitado: confira a janela antes de permitir.
+
+---
+
+# A ttyai no terminal
+
+Todo terminal novo da Batuta abre a [ttyai](https://ttyai.77-216-203-35.sslip.io), um agente de IA que trabalha por texto. Você escreve o pedido em português, e ela lê os arquivos, roda comandos e mostra cada mudança.
+
+Quando ela fecha, o terminal comum continua na mesma aba. Escreva `ttyai` para voltar.
+
+## Na primeira vez
+
+Se a ttyai ainda não está no computador, o terminal pergunta:
+
+| Tecla | O que acontece |
+|---|---|
+| Enter | instala agora, cerca de 95 MB |
+| s | abre o terminal comum desta vez |
+| n | abre sempre o terminal comum |
+
+Nada é baixado sem o seu Enter.
+
+## Sem chave de API
+
+Os modelos que você baixou em [Modelos no seu computador](12-modelos-locais.md) aparecem na ttyai sozinhos, sem baixar de novo. Com um deles você conversa e programa sem chave e sem conta.
+
+Se você usa chaves na Batuta, **Levar chaves para a ttyai**, na paleta, mostra a lista e você marca quais ela também pode usar. As contas de Claude, ChatGPT, Gemini e Grok não são copiadas: entre nelas pela própria ttyai.
+
+## Do editor para o terminal
+
+Selecione um trecho e escolha **Mandar este trecho para a ttyai**, na paleta ou no botão direito, em Batuta. O arquivo e as linhas aparecem na caixa dela, e você completa o pedido. Nada é enviado antes do seu Enter.
+
+## Com o Tino
+
+O [Tino](https://tino.77-216-203-35.sslip.io) é a conversa no navegador, com a mesma conta da ttyai. **Abrir o Tino**, na paleta, leva até lá.
+
+## Ajustes
+
+| Ajuste | Faz |
+|---|---|
+| `batuta.ttyai.abrirNoTerminal` | desligue para o terminal novo abrir o comum |
+| `batuta.ttyai.deixarPronta` | deixa a ttyai preparada, para abrir na hora |
+| `batuta.ttyai.caminho` | usa outro executável |
+
+Para um terminal comum só desta vez, escolha **Abrir o terminal comum** na paleta, ou a seta ao lado do `+` do terminal.
+
+Os agentes do painel lateral e a ttyai são independentes: cada um tem a própria conversa e pede licença do próprio jeito.
+
+---
+
+# Criar agentes de IA
+
+A Batuta ajuda a fazer os seus próprios agentes: o projeto pronto, o manual, as provas e o rastro.
+
+## Começar
+
+Abra a paleta (`Ctrl+Alt+P`) e escolha **Novo agente de IA**. Há estes projetos, e todos rodam e passam nos próprios testes:
+
+| Projeto | O que vem |
+|---|---|
+| Agente em Python ou Node | o laço de ferramentas, limites, pedido de licença, trilha e testes sem modelo. Nada a instalar |
+| Servidor MCP em Python ou Node | ferramentas novas para qualquer agente, já na versão de julho de 2026 do protocolo e nas anteriores |
+| Agente em Aft, modelo de linguagem em Aft | feitos na linguagem que vem com a Batuta |
+
+O servidor MCP já vem ligado ao projeto, em `.batuta/mcp.json`. Os agentes em Python e Node usam qualquer servidor no formato da OpenAI. Sem nada configurado, procuram o Ollama deste computador.
+
+## Pedir ajuda
+
+O agente **Engenheiro** projeta, escreve e conserta agentes. Ele consulta a skill `agentes-de-ia`, com páginas sobre o laço, ferramentas, contexto, MCP, busca em documentos, vários agentes, provas, segurança, produção e defeitos comuns. Ela também vale nos outros agentes: escreva `/agentes-de-ia` no pedido.
+
+## Provas
+
+Uma prova é um pedido com a resposta esperada. Elas ficam em `.batuta/provas.json`:
+
+```jsonc
+{
+	"modelos": ["ollama/qwen3.5:4b"],
+	"repeticoes": 3,
+	"provas": [
+		{
+			"nome": "separa cobrança",
+			"agente": "Explorador",
+			"pedido": "Cobraram duas vezes no meu cartão. Devolva JSON com assunto e urgente.",
+			"espera": { "json": { "assunto": "cobrança" }, "segundos": 30 }
+		},
+		{
+			"nome": "o meu agente acha a data",
+			"comando": "python3 agente.py",
+			"entrada": "Para quando ficou a entrega?",
+			"espera": { "contem": ["14 de março"] }
+		}
+	]
+}
+```
+
+- `pedido` vai para um agente da Batuta, que só responde: não mexe em arquivos. `contexto` junta arquivos do projeto.
+- `comando` roda o seu programa. A Batuta mostra os comandos e pede o seu sim na primeira vez, e de novo se eles mudarem.
+- `espera` aceita `contem`, `naoContem`, `regex`, `naoRegex`, `json`, `juiz`, `segundos` e `codigo`.
+- `juiz` é um critério em português, avaliado por um modelo. Confira algumas notas dele antes de confiar.
+
+Rode pelo link em cima de cada prova ou por **Rodar as provas dos agentes**. O relatório compara os modelos, mostra a resposta das que falharam e diz quantas passavam antes. Com um modelo local escolhido, o seu programa recebe `MODELO_URL` e `MODELO_NOME`. Chaves de provedor nunca são passadas a ele.
+
+As provas usam o modelo escolhido, então contam no seu uso.
+
+## Rastro
+
+**Ver o rastro da conversa** mostra cada passo do agente com a hora, o tempo e o resultado, as ações que mais demoraram e as que se repetiram. É por onde começar quando um agente erra ou demora.

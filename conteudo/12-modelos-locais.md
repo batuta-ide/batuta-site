@@ -11,6 +11,8 @@ Central, aba **Modelos**. Dá para procurar entre os modelos abertos do [Hugging
 
 O motor é o [llama.cpp](https://github.com/ggml-org/llama.cpp), baixado na primeira vez da página oficial do projeto. Ele atende só o seu computador e pede uma senha que muda a cada vez. Nada sai da máquina.
 
+Os modelos baixados também servem à [ttyai do terminal](19-ttyai.md), sem baixar de novo.
+
 ## Qual escolher
 
 | Memória | Tamanho do modelo | O que esperar |

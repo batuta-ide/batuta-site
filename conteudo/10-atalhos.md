@@ -68,6 +68,10 @@ Abra a paleta com `Ctrl+Shift+P` (`Cmd+Shift+P`) e escreva `Batuta`.
 - Pedir um comando em português
 - Conversar pelo terminal
 - Abrir o navegador do agente
+- Novo agente de IA
+- Provas dos agentes (.batuta/provas.json)
+- Rodar as provas dos agentes
+- Ver o rastro da conversa
 - Automações
 - Editar as automações do projeto
 - Integrações
@@ -77,3 +81,8 @@ Abra a paleta com `Ctrl+Shift+P` (`Cmd+Shift+P`) e escreva `Batuta`.
 - Ligar ou desligar o Jarvis acompanhando o código
 - Servidores MCP do projeto (.batuta/mcp.json)
 - Servidores MCP
+- Abrir a ttyai no terminal
+- Abrir um terminal comum
+- Mandar este trecho para a ttyai
+- Levar minhas chaves para a ttyai
+- Abrir o Tino no navegador

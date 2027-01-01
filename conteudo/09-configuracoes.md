@@ -21,6 +21,7 @@ Tudo é JSON. Abra com **Preferências: Abrir as Configurações do Usuário (JS
 | `batuta.aprovacao.comandosBloqueados` | vazio | Comandos que os agentes nunca rodam. Basta o comando conter o texto. |
 | `batuta.aprovacao.sitesPermitidos` | 4 itens | Sites que os agentes abrem sem perguntar. Vale também para os subdomínios. |
 | `batuta.aprovacao.mcpPermitidos` | vazio | Ferramentas MCP que rodam sem perguntar, no formato `servidor/ferramenta`. |
+| `batuta.aft.documentacao` | true | Em projetos com arquivos `.aft`, liga a documentação da linguagem, só para leitura, em `aft-lang.com.br`. |
 
 ## Agentes
 
@@ -80,6 +81,9 @@ Tudo é JSON. Abra com **Preferências: Abrir as Configurações do Usuário (JS
 | `batuta.navegador.mostrar` | true | Mostra a janela do navegador do agente. Desligado, ele trabalha escondido. |
 | `batuta.navegador.programa` | vazio | Caminho do Chrome, Edge, Brave ou Chromium. Vazio procura sozinho. |
 | `batuta.computador.ligado` | false | Deixa os agentes abrirem programas, verem a tela, digitarem e clicarem fora do editor. **Toda** ação pede aprovação. |
+| `batuta.ttyai.abrirNoTerminal` | true | Todo terminal novo já abre com a ttyai, o agente de IA do terminal. Quando ela fecha, o shell continua na mesma aba. |
+| `batuta.ttyai.deixarPronta` | true | Liga o motor da ttyai em segundo plano quando a Batuta abre, para ela aparecer na hora. |
+| `batuta.ttyai.caminho` | vazio | Onde está o programa da ttyai. Vazio usa o que o instalador colocou. |
 
 ## Jarvis e voz
 
