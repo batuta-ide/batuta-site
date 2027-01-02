@@ -1,6 +1,6 @@
 # Aft
 
-A [Aft](https://aft-lang.com.br) é uma linguagem de programação do mesmo autor da Batuta, com mensagens e documentação em português. A versão 2.7.0 vem dentro do instalador do macOS com chip Apple, do Windows de 64 bits e do Linux de 64 bits. Nos outros sistemas, instale pela [página da linguagem](https://aft-lang.com.br/baixar): a Batuta encontra sozinha.
+A [Aft](https://aft-lang.com.br) é uma linguagem de programação do mesmo autor da Batuta, com mensagens e documentação em português. A versão 2.8.0 vem dentro do instalador do macOS com chip Apple, do Windows de 64 bits e do Linux de 64 bits. Nos outros sistemas, instale pela [página da linguagem](https://aft-lang.com.br/baixar): a Batuta encontra sozinha.
 
 - O comando `aft` já funciona no terminal da Batuta.
 - **Batuta: Novo projeto em Aft** começa com um dos modelos prontos.

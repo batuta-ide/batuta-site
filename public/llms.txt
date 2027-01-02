@@ -20,7 +20,7 @@ Fatos: doze agentes prontos (Regente, Explorador, Construtor, Revisor, Testador,
 - [Modelos no seu computador](https://batuta.77-216-203-35.sslip.io/docs/modelos-locais/): !Procura de modelos para baixar
 - [Skills e comandos](https://batuta.77-216-203-35.sslip.io/docs/skills/): !As skills que já vêm, ligadas
 - [GitHub](https://batuta.77-216-203-35.sslip.io/docs/github/): Central, aba GitHub, botão Conectar. A Batuta mostra um código, a página do GitHub abre e você autoriza. A sua foto aparece na barra lateral.
-- [Aft](https://batuta.77-216-203-35.sslip.io/docs/aft/): A Aft é uma linguagem de programação do mesmo autor da Batuta, com mensagens e documentação em português. A versão 2.7.0 vem dentro do instalador do macOS com chip Apple, do Window
+- [Aft](https://batuta.77-216-203-35.sslip.io/docs/aft/): A Aft é uma linguagem de programação do mesmo autor da Batuta, com mensagens e documentação em português. A versão 2.8.0 vem dentro do instalador do macOS com chip Apple, do Window
 - [Jarvis e voz](https://batuta.77-216-203-35.sslip.io/docs/jarvis/): !A tela do Jarvis no meio da janela
 - [Automações](https://batuta.77-216-203-35.sslip.io/docs/automacoes/): !Modelos de automação prontos
 - [Navegador e computador](https://batuta.77-216-203-35.sslip.io/docs/navegador/): Os agentes abrem páginas, clicam, escrevem, rolam, fotografam e leem o console, num Chrome, Edge, Brave ou Chromium que você já tem. É uma janela separada da sua, sem as suas conta

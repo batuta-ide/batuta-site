@@ -11,8 +11,13 @@ O ícone que se mexe no canto de cima, ao lado de **Agentes**, abre o Jarvis no 
 - Escreva no campo de baixo ou use **Falar**.
 - À esquerda ficam os pedidos prontos: como está o projeto, revisar o que mudou, rodar os testes, explicar o arquivo aberto, preparar o commit e explicar a última falha do terminal.
 - À direita, o ramo, as mudanças, os problemas e os agentes trabalhando agora, e os ajustes de voz.
-- Quando uma ação precisa do seu sim, **Permitir** e **Não permitir** aparecem ali mesmo.
+- Quando uma ação precisa do seu sim, **Permitir** e **Não permitir** aparecem ali mesmo. Na conversa por voz, responda "pode" ou "não".
+- O que falta configurar aparece com o botão que resolve.
 - `Esc` fecha. A voz para, e o que o agente já começou continua no painel.
+
+## O que ele faz na Batuta
+
+Peça falando ou escrevendo: abrir uma tela, trocar o tema, mudar um ajuste, rodar um comando ou usar o navegador. Funciona também sem pasta aberta, e quando a IA é a sua conta do Claude, do ChatGPT, do Gemini ou do Grok. Agir no computador, fora da Batuta, vem desligado: a chave está na própria tela.
 
 ## Falar
 
@@ -31,7 +36,7 @@ Escolha na Central, aba **Jarvis e voz**:
 | Groq, OpenAI ou Mistral | para o provedor, com a chave que você já guardou |
 | OpenJarvis | para o seu servidor local, em `localhost:8000` |
 
-A resposta em voz alta usa as vozes do próprio sistema.
+A resposta em voz alta usa as vozes do próprio sistema, ou uma do **Fish Audio**. O catálogo abre na Central, com amostra de cada voz. Precisa da sua chave, e o texto da resposta vai para eles. Com a mesma chave, a transcrição também pode ser feita lá.
 
 ## Acompanhar o código
 

@@ -99,6 +99,17 @@ Um clique ou uma tecla pula. Para desligar, mude `batuta.animacaoDeAbertura` par
 
 Quando o Regente divide o trabalho, os outros rodam ao mesmo tempo (até 4, em `batuta.agentes.simultaneos`). Cada um começa do zero, só com a tarefa que recebeu. Dois agentes nunca gravam o mesmo arquivo ao mesmo tempo, e nenhum grava por cima de uma mudança que não leu.
 
+## A janela dos agentes
+
+O botão na barra de título, ou `Ctrl+Alt+A` (`Ctrl+Cmd+A` no Mac), abre uma janela só para eles. O editor continua na outra.
+
+- **À esquerda**, as conversas por dia. Dá para filtrar, buscar, renomear e marcar como concluída.
+- **No meio**, a conversa.
+- **À direita**, as mudanças, para manter ou desfazer uma a uma, os arquivos e o navegador.
+- **Embaixo**, o terminal. O botão de rodar lista os scripts do projeto.
+
+As licenças são as mesmas do editor: o que pede o seu sim lá também pede aqui.
+
 ## Crie os seus
 
 Comando **Batuta: Agentes do projeto**. Ele abre `.batuta/agentes.json`, com ajuda enquanto você digita:
@@ -699,7 +710,7 @@ No navegador o GitHub não aceita o código: ali é preciso colar um token.
 
 # Aft
 
-A [Aft](https://aft-lang.com.br) é uma linguagem de programação do mesmo autor da Batuta, com mensagens e documentação em português. A versão 2.7.0 vem dentro do instalador do macOS com chip Apple, do Windows de 64 bits e do Linux de 64 bits. Nos outros sistemas, instale pela [página da linguagem](https://aft-lang.com.br/baixar): a Batuta encontra sozinha.
+A [Aft](https://aft-lang.com.br) é uma linguagem de programação do mesmo autor da Batuta, com mensagens e documentação em português. A versão 2.8.0 vem dentro do instalador do macOS com chip Apple, do Windows de 64 bits e do Linux de 64 bits. Nos outros sistemas, instale pela [página da linguagem](https://aft-lang.com.br/baixar): a Batuta encontra sozinha.
 
 - O comando `aft` já funciona no terminal da Batuta.
 - **Batuta: Novo projeto em Aft** começa com um dos modelos prontos.
@@ -725,8 +736,13 @@ O ícone que se mexe no canto de cima, ao lado de **Agentes**, abre o Jarvis no 
 - Escreva no campo de baixo ou use **Falar**.
 - À esquerda ficam os pedidos prontos: como está o projeto, revisar o que mudou, rodar os testes, explicar o arquivo aberto, preparar o commit e explicar a última falha do terminal.
 - À direita, o ramo, as mudanças, os problemas e os agentes trabalhando agora, e os ajustes de voz.
-- Quando uma ação precisa do seu sim, **Permitir** e **Não permitir** aparecem ali mesmo.
+- Quando uma ação precisa do seu sim, **Permitir** e **Não permitir** aparecem ali mesmo. Na conversa por voz, responda "pode" ou "não".
+- O que falta configurar aparece com o botão que resolve.
 - `Esc` fecha. A voz para, e o que o agente já começou continua no painel.
+
+## O que ele faz na Batuta
+
+Peça falando ou escrevendo: abrir uma tela, trocar o tema, mudar um ajuste, rodar um comando ou usar o navegador. Funciona também sem pasta aberta, e quando a IA é a sua conta do Claude, do ChatGPT, do Gemini ou do Grok. Agir no computador, fora da Batuta, vem desligado: a chave está na própria tela.
 
 ## Falar
 
@@ -745,7 +761,7 @@ Escolha na Central, aba **Jarvis e voz**:
 | Groq, OpenAI ou Mistral | para o provedor, com a chave que você já guardou |
 | OpenJarvis | para o seu servidor local, em `localhost:8000` |
 
-A resposta em voz alta usa as vozes do próprio sistema.
+A resposta em voz alta usa as vozes do próprio sistema, ou uma do **Fish Audio**. O catálogo abre na Central, com amostra de cada voz. Precisa da sua chave, e o texto da resposta vai para eles. Com a mesma chave, a transcrição também pode ser feita lá.
 
 ## Acompanhar o código
 

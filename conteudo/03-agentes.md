@@ -18,6 +18,17 @@
 
 Quando o Regente divide o trabalho, os outros rodam ao mesmo tempo (até 4, em `batuta.agentes.simultaneos`). Cada um começa do zero, só com a tarefa que recebeu. Dois agentes nunca gravam o mesmo arquivo ao mesmo tempo, e nenhum grava por cima de uma mudança que não leu.
 
+## A janela dos agentes
+
+O botão na barra de título, ou `Ctrl+Alt+A` (`Ctrl+Cmd+A` no Mac), abre uma janela só para eles. O editor continua na outra.
+
+- **À esquerda**, as conversas por dia. Dá para filtrar, buscar, renomear e marcar como concluída.
+- **No meio**, a conversa.
+- **À direita**, as mudanças, para manter ou desfazer uma a uma, os arquivos e o navegador.
+- **Embaixo**, o terminal. O botão de rodar lista os scripts do projeto.
+
+As licenças são as mesmas do editor: o que pede o seu sim lá também pede aqui.
+
 ## Crie os seus
 
 Comando **Batuta: Agentes do projeto**. Ele abre `.batuta/agentes.json`, com ajuda enquanto você digita:
